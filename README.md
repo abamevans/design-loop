@@ -2,9 +2,31 @@
 
 A practical kit of rules, prompts, and evaluation sheets for product designers who build with AI coding agents.
 
-This is how I brief an agent when I want to go from a question to a working prototype, and I want the result to look designed, not generated. It is not a design system. It is a way to put your taste in writing so a model can be held to it.
+In a fast-paced world, AI makes generating screens almost free. Speed turns into generic layouts, bloated dashboards, competing buttons, vague copy, and missing states unless taste is written down as rules.
 
-I use these with Cursor and Claude Code. They will work with any agent that can read a project file.
+Stop that slop in four steps:
+
+- [should-we-build-this](https://github.com/abamevans/should-we-build-this): stop idea slop before prototyping
+- `designer-agent-rules` (this repo): stop interface slop while the agent builds
+- [design-review-checks](https://github.com/abamevans/design-review-checks): catch system, accessibility, and copy slop on every pull request
+- [definition-of-done](https://github.com/abamevans/definition-of-done): stop shipping slop with a signed launch bar
+
+## A ride confirmation, before and after
+
+Same job, twice: confirm an Economy ride with Halden, a made-up ride service. Nothing here is from a real product. Before is a typical unguided pass. After is that job rebuilt with the rules in this repo. Open `examples/ride-booking/` in a browser to use both screens.
+
+![Before and after a Halden ride confirmation. Before is unguided AI output: a gradient banner, four KPI cards, and three primary buttons. After uses designer-agent-rules: the route, a 4 minute ETA, an $18.40 fare, one request button, and the high-demand and driver-cancel states.](assets/ride-booking-before-after.png)
+
+| Unguided failure | Rule that fixes it |
+|---|---|
+| Purple-to-blue gradient banner and a glowing "AI-Powered Smart Match" badge | [anti-patterns](rules/anti-patterns.mdc) bans purple gradients, glass, and neon glow. [design-tokens](rules/design-tokens.mdc) keeps the screen on one neutral set. |
+| Four KPI cards ("98.4% On-Time Score", "Carbon Offset +12%", "Surge Index: Optimal", "4.97 Rating") push the fare and the pickup down the page | [anti-patterns](rules/anti-patterns.mdc) says not to decorate the task with a fake dashboard. [ui-quality-bar](rules/ui-quality-bar.mdc) says the eye lands on the job. |
+| Three primary buttons at once: "Confirm Now", "Upgrade to Luxe", and "Share Trip" | [ui-quality-bar](rules/ui-quality-bar.mdc): one clear primary action per view. |
+| "Click here to seamlessly initiate your curated mobility experience." | [copywriting](rules/copywriting.mdc): no "click here", no filler, and the button names the outcome. |
+| Low-contrast trip details, and icon buttons with no accessible name | [accessibility](rules/accessibility.mdc): WCAG AA contrast, and an accessible name on every icon button. |
+| No street address, no fare, no surge confirmation, and no recovery if the driver cancels | [ui-quality-bar](rules/ui-quality-bar.mdc) requires the states the path can actually hit, with copy that says what to do next. |
+
+This is how I brief an agent when I want to go from a question to a working prototype, and I want the result to look designed, not generated. It is not a design system. It is a way to put your taste in writing so a model can be held to it. I use these with Cursor and Claude Code. They will work with any agent that can read a project file.
 
 ## Who it's for
 
@@ -32,6 +54,7 @@ If you only need help in a visual design tool, this is not that.
 | `rules/` | Standing Cursor-style `.mdc` rules: building to learn, quality bar, tokens, accessibility, copy, anti-patterns, generative UI |
 | `prompts/` | Starting points for a single session: kickoff, critique, PRD to prototype, a short usability script |
 | `evals/` | A simple rubric and a filled-in scoring sheet for judging generated UI |
+| `examples/ride-booking/` | A ride confirmation before and after: unguided output next to the same screen built with these rules |
 | `examples/signup-form/` | A tiny before/after you can open in a browser |
 
 ## Quick start

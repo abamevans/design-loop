@@ -1,8 +1,20 @@
 # Examples
 
-A tiny before/after of a generated signup screen for a made-up notes app, **Harbor Notes**. Nothing in these files is from a real product.
+Two before/after pairs you can open in a browser. Nothing in these files is from a real product.
 
-Open the HTML files in a browser. Then read `evals/scoring-sheet.example.md` to see how the rubric treats each pass.
+## Ride confirmation
+
+**Halden** is a made-up ride service. The job is to confirm an Economy pickup. The side-by-side image in the repo README is rendered from `ride-booking/index.html`.
+
+| File | What it is |
+|---|---|
+| `ride-booking/before.html` | Unguided output: gradient banner, KPI cards, three primary buttons, filler copy, missing states |
+| `ride-booking/after.html` | The same ride, after applying the quality bar and token set |
+| `ride-booking/index.html` | Both screens, with the labels used in the README image |
+
+## Signup form
+
+A generated signup screen for a made-up notes app, **Harbor Notes**. Read `evals/scoring-sheet.example.md` to see how the rubric treats each pass.
 
 | File | What it is |
 |---|---|

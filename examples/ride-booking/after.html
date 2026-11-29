@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halden: Confirm your ride</title>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --text-sm: 0.875rem;
+      --text-md: 1rem;
+      --text-lg: 1.25rem;
+      --text-xl: 1.75rem;
+      --leading-tight: 1.25;
+      --leading-normal: 1.5;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --color-bg: #f6f4f0;
+      --color-surface: #ffffff;
+      --color-text: #1c1b19;
+      --color-text-muted: #5f5c57;
+      --color-border: #ddd8d0;
+      --color-border-strong: #8a847b;
+      --color-accent: #1f4f3a;
+      --color-accent-hover: #173b2c;
+      --color-accent-text: #ffffff;
+      --color-danger: #9f2a2a;
+      --color-danger-bg: #f8eaea;
+      --color-success-bg: #eaf3ee;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.06);
+      --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-md);
+      line-height: var(--leading-normal);
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+
+    .screen {
+      width: min(100%, 390px);
+      margin: 0 auto;
+      background: var(--color-bg);
+    }
+
+    .top { padding: var(--space-5) var(--space-4) var(--space-4); }
+
+    .brand {
+      margin: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    h1 {
+      margin: var(--space-1) 0 0;
+      font-size: var(--text-xl);
+      line-height: var(--leading-tight);
+      font-weight: 650;
+    }
+
+    h2 {
+      margin: 0 0 var(--space-3);
+      font-size: var(--text-md);
+      line-height: var(--leading-tight);
+      font-weight: 650;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: var(--leading-tight);
+      font-weight: 650;
+    }
+
+    .card,
+    .edges {
+      margin: 0 var(--space-4) var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card { padding: var(--space-4); }
+
+    .edges {
+      margin-bottom: var(--space-5);
+      padding: var(--space-4) var(--space-4) var(--space-2);
+    }
+
+    .route {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* 5px centers a 2px rail in the 12px dot column.
+       The segment runs from the first dot's center to the second dot's center. */
+    .route li:first-child { position: relative; }
+
+    .route li:first-child::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 10px;
+      width: 2px;
+      height: calc(100% + var(--space-4));
+      background: var(--color-border-strong);
+    }
+
+    .route li {
+      display: grid;
+      grid-template-columns: var(--space-3) 1fr;
+      column-gap: var(--space-3);
+      align-items: start;
+    }
+
+    .dot {
+      width: var(--space-3);
+      height: var(--space-3);
+      margin-top: var(--space-1);
+      border-radius: 999px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-accent);
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .place {
+      display: block;
+      margin-top: var(--space-1);
+      font-weight: 650;
+    }
+
+    .eta {
+      display: block;
+      margin-top: var(--space-1);
+      font-size: var(--text-lg);
+      line-height: var(--leading-tight);
+      font-weight: 650;
+    }
+
+    .driver {
+      display: grid;
+      grid-template-columns: var(--space-8) 1fr;
+      column-gap: var(--space-3);
+      align-items: center;
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: var(--space-8);
+      height: var(--space-8);
+      border-radius: 999px;
+      background: var(--color-success-bg);
+      color: var(--color-accent);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .driver p { margin: 0; }
+
+    .driver .name { font-weight: 650; }
+
+    .meta {
+      margin-top: var(--space-1);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .fare {
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .price {
+      margin: 0;
+      font-size: var(--text-xl);
+      line-height: var(--leading-tight);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fine,
+    .case p,
+    .hint,
+    .error {
+      margin: var(--space-1) 0 0;
+      font-size: var(--text-sm);
+    }
+
+    .fine,
+    .case p,
+    .hint { color: var(--color-text-muted); }
+
+    .error { color: var(--color-danger); }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .primary,
+    .secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 2.75rem;
+      margin-top: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      font-weight: 650;
+    }
+
+    .primary {
+      color: var(--color-accent-text);
+      background: var(--color-accent);
+      border: 0;
+    }
+
+    .primary:hover { background: var(--color-accent-hover); }
+
+    .secondary {
+      color: var(--color-accent);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .secondary:hover { background: var(--color-success-bg); }
+
+    .text {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: var(--space-2);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--color-accent);
+      font-weight: 650;
+      font-size: var(--text-sm);
+    }
+
+    .text:hover { color: var(--color-accent-hover); }
+
+    button:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .text:focus { border-radius: var(--radius-sm); }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .change {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .change[hidden] { display: none; }
+
+    label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      font: inherit;
+      font-size: var(--text-md);
+      color: var(--color-text);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: var(--focus-ring);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: var(--color-danger);
+      background: var(--color-danger-bg);
+    }
+
+    .status {
+      margin: var(--space-4) 0 0;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-success-bg);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+    }
+
+    .status[hidden] { display: none; }
+
+    .case + .case {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .case .secondary { margin-top: var(--space-3); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <header class="top">
+      <p class="brand">Halden</p>
+      <h1>Confirm your ride</h1>
+    </header>
+
+    <section class="card" aria-label="Ride details">
+      <ol class="route">
+        <li>
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <span class="kicker">Pickup</span>
+            <span class="place" id="pickup-place">418 Pine Street</span>
+            <span class="eta" id="eta">4 min away</span>
+          </div>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <span class="kicker">Dropoff</span>
+            <span class="place">90 Market Street</span>
+          </div>
+        </li>
+      </ol>
+
+      <div class="driver">
+        <div class="avatar" id="avatar" aria-hidden="true">MC</div>
+        <div>
+          <p class="name" id="driver-name">Maya Chen</p>
+          <p class="meta" id="vehicle">Silver Camry · NL 4821</p>
+        </div>
+      </div>
+
+      <div class="fare">
+        <p class="price" id="price">$18.40</p>
+        <p class="fine" id="fine">Taxes included. Charged when a driver accepts.</p>
+      </div>
+
+      <button type="button" class="primary" id="request" data-shot-focus>Request Economy · $18.40</button>
+      <button type="button" class="text" id="change" aria-expanded="false" aria-controls="change-panel">Change pickup</button>
+
+      <div class="change" id="change-panel" hidden>
+        <label for="pickup">New pickup</label>
+        <input id="pickup" name="pickup" type="text" autocomplete="street-address" aria-describedby="pickup-hint pickup-error" />
+        <p class="hint" id="pickup-hint">Street and number. The fare updates after you save.</p>
+        <p class="error" id="pickup-error" hidden></p>
+        <button type="button" class="secondary" id="save-pickup">Save pickup</button>
+      </div>
+
+      <p class="status" id="status" role="status" hidden></p>
+    </section>
+
+    <section class="edges" aria-labelledby="edges-title">
+      <h2 id="edges-title">If this changes</h2>
+      <article class="case">
+        <h3>High demand</h3>
+        <p>Economy is $24.10 until 6:15 PM.</p>
+        <button type="button" class="secondary" id="confirm-surge">Confirm $24.10</button>
+      </article>
+      <article class="case">
+        <h3>Driver canceled</h3>
+        <p>Maya Chen canceled. The next Economy car is 6 min away.</p>
+        <button type="button" class="secondary" id="request-again">Request again</button>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const request = document.getElementById("request");
+    const status = document.getElementById("status");
+    const price = document.getElementById("price");
+    const fine = document.getElementById("fine");
+    const eta = document.getElementById("eta");
+    const driverName = document.getElementById("driver-name");
+    const vehicle = document.getElementById("vehicle");
+    const avatar = document.getElementById("avatar");
+    const change = document.getElementById("change");
+    const panel = document.getElementById("change-panel");
+    const pickup = document.getElementById("pickup");
+    const pickupError = document.getElementById("pickup-error");
+    const pickupPlace = document.getElementById("pickup-place");
+
+    let fare = "$18.40";
+
+    function say(message) {
+      status.hidden = false;
+      status.textContent = message;
+    }
+
+    function label() {
+      request.textContent = "Request Economy · " + fare;
+    }
+
+    request.addEventListener("click", function () {
+      request.disabled = true;
+      request.textContent = "Requesting Economy…";
+      window.setTimeout(function () {
+        request.disabled = false;
+        label();
+        say("Economy requested. " + driverName.textContent + " is " + eta.textContent.toLowerCase() + ".");
+      }, 400);
+    });
+
+    document.getElementById("confirm-surge").addEventListener("click", function () {
+      fare = "$24.10";
+      price.textContent = fare;
+      fine.textContent = "High demand until 6:15 PM. Taxes included.";
+      label();
+      say("You confirmed the $24.10 fare.");
+    });
+
+    document.getElementById("request-again").addEventListener("click", function () {
+      driverName.textContent = "Next Economy car";
+      vehicle.textContent = "Silver Camry · NL 4821";
+      avatar.textContent = "NL";
+      eta.textContent = "6 min away";
+      label();
+      say("Maya Chen canceled. Requesting the next Economy car, about 6 min away.");
+    });
+
+    change.addEventListener("click", function () {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      change.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) pickup.focus();
+    });
+
+    document.getElementById("save-pickup").addEventListener("click", function () {
+      const next = pickup.value.trim();
+      if (!next) {
+        pickup.setAttribute("aria-invalid", "true");
+        pickupError.hidden = false;
+        pickupError.textContent = "Enter a pickup address.";
+        pickup.focus();
+        return;
+      }
+      pickup.removeAttribute("aria-invalid");
+      pickupError.hidden = true;
+      pickupError.textContent = "";
+      pickupPlace.textContent = next;
+      panel.hidden = true;
+      change.setAttribute("aria-expanded", "false");
+      say("Pickup updated to " + next + ".");
+    });
+  </script>
+</body>
+</html>
