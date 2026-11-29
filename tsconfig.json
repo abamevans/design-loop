@@ -13,5 +13,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src/**/*.ts", "checks/**/*.ts", "interaction/**/*.ts"]
+  "include": ["src/**/*.ts", "checks/**/*.ts", "interaction/**/*.ts", "test/**/*.ts"]
 }

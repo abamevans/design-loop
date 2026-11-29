@@ -1,40 +1,12 @@
-import { colorLiterals, lengthLiterals } from "../../src/color.ts";
+import { colorLiterals, lengthLiterals, type NormalizedColor } from "../../src/color.ts";
+import { isFontSizeProperty, isRadiusProperty, isSpacingProperty } from "../../src/properties.ts";
 import { cssDeclarations, jsxTags, styleDeclarations } from "../../src/source.ts";
-import type { TokenSet } from "../../src/tokens.ts";
+import { findUtilities, matchesTheme } from "../../src/tailwind.ts";
+import { fontTokenFor, spacingTokenFor, type TokenSet } from "../../src/tokens.ts";
 import { finding, type Config, type Finding, type Rule, type SourceFile } from "../../src/types.ts";
 
-const SPACING = new Set([
-  "padding",
-  "paddingtop",
-  "paddingright",
-  "paddingbottom",
-  "paddingleft",
-  "paddinginline",
-  "paddingblock",
-  "paddinginlinestart",
-  "paddinginlineend",
-  "margin",
-  "margintop",
-  "marginright",
-  "marginbottom",
-  "marginleft",
-  "margininline",
-  "marginblock",
-  "gap",
-  "rowgap",
-  "columngap",
-  "inset",
-  "insetinline",
-  "insetblock",
-  "top",
-  "right",
-  "bottom",
-  "left",
-]);
-
-const FONT_SIZE = new Set(["fontsize", "font"]);
-
 // Flags hard-coded color, spacing, and font-size, and JSX tags outside the allow list.
+// Border radius shares numbers with the spacing scale and stays out of the spacing check.
 export function runDesignSystem(
   files: SourceFile[],
   config: Config,
@@ -47,24 +19,28 @@ export function runDesignSystem(
   const fontSize = ruleById(rules, "hardcoded-font-size");
   const unknown = ruleById(rules, "unknown-component");
   const allow = new Set(unknown?.allow ?? []);
+  const theme = config.designSystem.theme;
 
   for (const file of files) {
     if (color || spacing || fontSize) {
       for (const declaration of declarations(file)) {
         if (declaration.property.startsWith("--")) continue;
-        const property = normalize(declaration.property);
+        if (isRadiusProperty(declaration.property)) continue;
         if (color) {
           for (const literal of colorLiterals(declaration.value)) {
-            const token = literal.hex ? tokens.color.get(literal.hex) : undefined;
-            const message = token
-              ? `${literal.raw} is hard-coded. Use var(${token}).`
-              : `${literal.raw} is hard-coded. It is not in ${tokens.display}.`;
             findings.push(
-              finding(color.severity, "design-system", color.id, file.path, declaration.line, message),
+              finding(
+                color.severity,
+                "design-system",
+                color.id,
+                file.path,
+                declaration.line,
+                colorMessage(literal, tokens),
+              ),
             );
           }
         }
-        if (spacing && SPACING.has(property)) {
+        if (spacing && isSpacingProperty(declaration.property)) {
           for (const length of lengthLiterals(declaration.value)) {
             findings.push(
               finding(
@@ -73,12 +49,12 @@ export function runDesignSystem(
                 spacing.id,
                 file.path,
                 declaration.line,
-                lengthMessage(length, tokens.spacing.get(length), "spacing", tokens.display),
+                lengthMessage(length, spacingTokenFor(tokens, length), "spacing", tokens.display),
               ),
             );
           }
         }
-        if (fontSize && FONT_SIZE.has(property)) {
+        if (fontSize && isFontSizeProperty(declaration.property)) {
           for (const length of lengthLiterals(declaration.value)) {
             findings.push(
               finding(
@@ -87,7 +63,77 @@ export function runDesignSystem(
                 fontSize.id,
                 file.path,
                 declaration.line,
-                lengthMessage(length, tokens.font.get(length), "font-size", tokens.display),
+                lengthMessage(length, fontTokenFor(tokens, length), "font-size", tokens.display),
+              ),
+            );
+          }
+        }
+      }
+
+      for (const use of findUtilities(file.text, { named: theme.length > 0 })) {
+        if (use.kind === "radius" || matchesTheme(use.label, theme)) continue;
+        if (!use.arbitrary) {
+          const rule = use.kind === "spacing" ? spacing : use.kind === "font" ? fontSize : color;
+          if (!rule) continue;
+          findings.push(
+            finding(
+              rule.severity,
+              "design-system",
+              rule.id,
+              file.path,
+              use.line,
+              `${use.label} is not a theme token.`,
+            ),
+          );
+          continue;
+        }
+        if (use.kind === "spacing" && spacing) {
+          for (const length of use.lengths) {
+            const token = spacingTokenFor(tokens, length);
+            findings.push(
+              finding(
+                spacing.severity,
+                "design-system",
+                spacing.id,
+                file.path,
+                use.line,
+                token
+                  ? `${use.label} is hard-coded. Use var(${token}).`
+                  : `${use.label} is hard-coded. ${length} is not a spacing token in ${tokens.display}.`,
+              ),
+            );
+          }
+        }
+        if (use.kind === "font" && fontSize) {
+          for (const length of use.lengths) {
+            const token = fontTokenFor(tokens, length);
+            findings.push(
+              finding(
+                fontSize.severity,
+                "design-system",
+                fontSize.id,
+                file.path,
+                use.line,
+                token
+                  ? `${use.label} is hard-coded. Use var(${token}).`
+                  : `${use.label} is hard-coded. ${length} is not a font-size token in ${tokens.display}.`,
+              ),
+            );
+          }
+        }
+        if (use.kind === "color" && color) {
+          for (const literal of use.colors) {
+            const token = literal.hex ? tokens.color.get(literal.hex) : undefined;
+            findings.push(
+              finding(
+                color.severity,
+                "design-system",
+                color.id,
+                file.path,
+                use.line,
+                token
+                  ? `${use.label} is hard-coded. Use var(${token}).`
+                  : `${use.label} is hard-coded. ${literal.raw} is not in ${tokens.display}.`,
               ),
             );
           }
@@ -121,6 +167,12 @@ function declarations(file: SourceFile) {
   return [];
 }
 
+function colorMessage(literal: NormalizedColor, tokens: TokenSet): string {
+  const token = literal.hex ? tokens.color.get(literal.hex) : undefined;
+  if (token) return `${literal.raw} is hard-coded. Use var(${token}).`;
+  return `${literal.raw} is hard-coded. It is not in ${tokens.display}.`;
+}
+
 function lengthMessage(
   length: string,
   token: string | undefined,
@@ -129,10 +181,6 @@ function lengthMessage(
 ): string {
   if (token) return `${length} is hard-coded. Use var(${token}).`;
   return `${length} is hard-coded. It is not a ${kind} token in ${display}.`;
-}
-
-function normalize(property: string): string {
-  return property.replace(/-/g, "").toLowerCase();
 }
 
 function isJsx(filePath: string): boolean {

@@ -1,5 +1,9 @@
 # One blocker fails the pass. Warnings are reported and do not fail it.
 # Set failOn to warn if a warning should fail the pass too.
+#
+# Record the current findings, then fail only on what is new:
+#   npm run design-review -- --update-baseline
+#   npm run design-review -- --baseline
 
 failOn: blocker
 
@@ -13,9 +17,29 @@ scan:
     - .css
   ignore:
     - examples/tokens.css
+    # Directories and globs work too:
+    # - vendor
+    # - "**/dist/**"
+    # - "**/*.min.css"
 
 designSystem:
   tokens: examples/tokens.css
+  # Prefixes separate scales that share a number. Radius is never spacing.
+  prefixes:
+    color: ["--color-"]
+    spacing: ["--space-", "--gap-"]
+    fontSize: ["--font-size-"]
+    radius: ["--radius-", "--radii-"]
+  # Named utilities are not checked until theme is set.
+  # A star covers named classes only. p-* allows p-4 and still rejects p-[13px].
+  # theme:
+  #   - bg-surface
+  #   - text-ink
+  #   - p-*
+  #   - px-*
+  #   - gap-*
+  #   - text-*
+  #   - rounded-*
   rules:
     - id: hardcoded-color
       severity: blocker

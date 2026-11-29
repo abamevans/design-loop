@@ -7,17 +7,34 @@ export interface Rule {
   minRatio?: number;
 }
 
+export interface IgnoreRule {
+  /** Absolute file or directory. Matches the path and everything inside it. */
+  prefix: string | null;
+  /** Posix glob, relative to the config file. */
+  glob: string | null;
+}
+
+export interface TokenPrefixes {
+  color: string[];
+  spacing: string[];
+  fontSize: string[];
+  radius: string[];
+}
+
 export interface Config {
   path: string;
   failOn: Severity;
   scan: {
     roots: string[];
     extensions: Set<string>;
-    ignore: Set<string>;
+    ignore: IgnoreRule[];
   };
   designSystem: {
     tokensPath: string;
     tokensDisplay: string;
+    prefixes: TokenPrefixes;
+    /** Named utilities that count as theme tokens. Empty means named utilities are not checked. */
+    theme: string[];
     rules: Rule[];
   };
   accessibility: {

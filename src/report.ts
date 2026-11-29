@@ -1,17 +1,51 @@
 import type { Finding, Severity, SourceFile } from "./types.ts";
 
-export function report(files: SourceFile[], findings: Finding[], failOn: Severity): boolean {
-  const ordered = dedupe(findings).sort(byLocation);
+export interface ReportOptions {
+  /** Display path of the baseline file. Set when comparing or recording. */
+  baseline?: string | null;
+  /** Findings already in the baseline, omitted from the list above. */
+  suppressed?: number;
+  /** True when this run wrote the baseline and must not fail. */
+  recorded?: boolean;
+}
+
+export function uniqueFindings(findings: Finding[]): Finding[] {
+  const seen = new Set<string>();
+  const unique: Finding[] = [];
+  for (const item of findings) {
+    const key = `${item.file}:${item.line}:${item.rule}:${item.message}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(item);
+  }
+  return unique;
+}
+
+export function report(
+  files: SourceFile[],
+  findings: Finding[],
+  failOn: Severity,
+  options: ReportOptions = {},
+): boolean {
+  const ordered = uniqueFindings(findings).sort(byLocation);
   const blockers = ordered.filter((item) => item.severity === "blocker").length;
   const warnings = ordered.length - blockers;
-  const failed = failOn === "warn" ? ordered.length > 0 : blockers > 0;
+  const comparing = Boolean(options.baseline) && !options.recorded;
+  const failed = options.recorded
+    ? false
+    : failOn === "warn"
+      ? ordered.length > 0
+      : blockers > 0;
 
   console.log("design-review");
   console.log(`Scanned ${count(files.length, "file")}.`);
+  if (comparing && options.baseline) {
+    console.log(`Baseline: ${options.baseline}`);
+  }
   console.log("");
 
   if (ordered.length === 0) {
-    console.log("No findings.");
+    console.log(comparing ? "No new findings." : "No findings.");
   } else {
     let current = "";
     for (const item of ordered) {
@@ -27,34 +61,43 @@ export function report(files: SourceFile[], findings: Finding[], failOn: Severit
   }
 
   console.log("");
-  console.log(`${count(blockers, "blocker")}, ${count(warnings, "warning")}.`);
-  if (failed) {
+  if (options.recorded && options.baseline) {
     console.log(
-      failOn === "blocker"
-        ? "Pass failed. One blocker fails the pass."
-        : "Pass failed. Warnings fail the pass.",
+      `Recorded ${count(blockers, "blocker")} and ${count(warnings, "warning")} in ${options.baseline}.`,
     );
+    console.log("Compare later with --baseline. This run does not fail.");
+  } else if (comparing) {
+    const kept = options.suppressed ?? 0;
+    console.log(
+      `${count(blockers, "new blocker")}, ${count(warnings, "new warning")}. ${count(kept, "baseline finding")} kept.`,
+    );
+    if (failed) {
+      console.log(
+        failOn === "blocker"
+          ? "Pass failed. One new blocker fails the pass."
+          : "Pass failed. New warnings fail the pass.",
+      );
+    } else {
+      console.log("Pass.");
+    }
   } else {
-    console.log("Pass.");
+    console.log(`${count(blockers, "blocker")}, ${count(warnings, "warning")}.`);
+    if (failed) {
+      console.log(
+        failOn === "blocker"
+          ? "Pass failed. One blocker fails the pass."
+          : "Pass failed. Warnings fail the pass.",
+      );
+    } else {
+      console.log("Pass.");
+    }
   }
 
-  if (process.env.GITHUB_ACTIONS === "true") {
+  if (!options.recorded && process.env.GITHUB_ACTIONS === "true") {
     for (const item of ordered) annotate(item);
   }
 
   return failed;
-}
-
-function dedupe(findings: Finding[]): Finding[] {
-  const seen = new Set<string>();
-  const unique: Finding[] = [];
-  for (const item of findings) {
-    const key = `${item.file}:${item.line}:${item.rule}:${item.message}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    unique.push(item);
-  }
-  return unique;
 }
 
 function byLocation(a: Finding, b: Finding): number {
