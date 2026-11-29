@@ -4,7 +4,7 @@ Use this after a first pass, or when reviewing a generated screen. Point the age
 
 ---
 
-Critique this interface against `rules/ui-quality-bar.mdc` and `evals/rubric.md`. Do not redesign it from scratch unless the structure cannot support the job.
+Critique this interface against `ui-quality-bar.mdc` and `evals/rubric.md`. Do not redesign it from scratch unless the structure cannot support the job. Score accuracy and fit as well as craft. A zero on either one sinks the pass.
 
 ## The job of this screen
 

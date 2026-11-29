@@ -23,7 +23,7 @@ Follow `AGENTS.md` and the rules in `rules/`.
 - A running prototype of the primary flow only
 - Real copy, taken or tightened from the brief. No lorem ipsum.
 - Empty, loading, error, and success states for that flow
-- The token set in `rules/design-tokens.mdc`, unless the brief already specifies a visual language
+- The token set in `design-tokens.mdc`, unless the brief already specifies a visual language
 - A short README: the question we are testing, how to run it, and a list of what you left out
 
 ## What not to build

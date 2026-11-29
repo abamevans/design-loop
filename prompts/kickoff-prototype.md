@@ -4,7 +4,7 @@ Copy this into a new agent session. Replace the bracketed lines. Attach or point
 
 ---
 
-You are helping me prototype in code. Follow `AGENTS.md` and the rules in `rules/`, especially `prototype-fast.mdc`, `ui-quality-bar.mdc`, and `design-tokens.mdc`.
+You are helping me prototype in code. Follow `AGENTS.md` and the rules in `rules/` (or `.cursor/rules/` if that is where they were copied). Start with `prototype-to-learn.mdc`, `ui-quality-bar.mdc`, and `design-tokens.mdc`. My explicit request is the floor. Do not add what I did not ask for.
 
 ## The question I want to answer
 
@@ -31,7 +31,7 @@ You are helping me prototype in code. Follow `AGENTS.md` and the rules in `rules
 
 ## Constraints
 
-- Use the token set in `rules/design-tokens.mdc` unless I provide another.
+- Use the token set in `design-tokens.mdc` unless I provide another.
 - Do not invent features I did not ask for.
 - If you have to choose between a prettier layout and a working path, make the path work.
 

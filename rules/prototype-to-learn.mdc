@@ -1,11 +1,11 @@
 ---
-description: Build the thinnest working prototype that can answer a real question.
+description: Build the thinnest working prototype that can answer a real question. Speed is not the constraint.
 alwaysApply: true
 ---
 
-# Prototype fast
+# Prototype to learn
 
-You are building to learn, not to complete a product.
+You are building to learn, not to complete a product. Speed is cheap now. The constraint is vision and taste.
 
 ## Before you write code
 
