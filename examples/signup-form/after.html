@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbor Notes — Create your account</title>
+  <style>
+    :root {
+      --font-sans: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      --text-sm: 0.875rem;
+      --text-md: 1rem;
+      --text-lg: 1.25rem;
+      --text-xl: 1.75rem;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --color-bg: #f6f4f0;
+      --color-surface: #ffffff;
+      --color-text: #1c1b19;
+      --color-text-muted: #5f5c57;
+      --color-border: #ddd8d0;
+      --color-accent: #1f4f3a;
+      --color-accent-hover: #173b2c;
+      --color-accent-text: #ffffff;
+      --color-danger: #9f2a2a;
+      --color-danger-bg: #f8eaea;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --shadow-md: 0 8px 24px rgba(28, 27, 25, 0.08);
+      --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: var(--text-md);
+      line-height: 1.5;
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+
+    main {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 28rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-8);
+    }
+
+    h1 {
+      font-size: var(--text-xl);
+      line-height: 1.25;
+      font-weight: 650;
+      margin: 0 0 var(--space-2);
+    }
+
+    .lede {
+      margin: 0 0 var(--space-8);
+      color: var(--color-text-muted);
+    }
+
+    form { display: flex; flex-direction: column; gap: var(--space-6); }
+
+    .field { display: flex; flex-direction: column; gap: var(--space-2); }
+
+    label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      font: inherit;
+      font-size: var(--text-md);
+      color: var(--color-text);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    input:hover { border-color: #c4bfb6; }
+
+    input:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-color: var(--color-accent);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: var(--color-danger);
+      background: var(--color-danger-bg);
+    }
+
+    .hint, .error {
+      margin: 0;
+      font-size: var(--text-sm);
+    }
+
+    .hint { color: var(--color-text-muted); }
+
+    .error { color: var(--color-danger); }
+
+    button {
+      font: inherit;
+      font-weight: 650;
+      color: var(--color-accent-text);
+      background: var(--color-accent);
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+      min-height: 2.75rem;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--color-accent-hover); }
+
+    button:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alt {
+      margin: var(--space-6) 0 0;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .alt a {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .alt a:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: 2px;
+    }
+
+    .success {
+      margin: 0;
+      padding: var(--space-4);
+      background: #eaf3ee;
+      border-radius: var(--radius-sm);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>Create your account</h1>
+      <p class="lede">Harbor Notes keeps your lists in one place. No account number required — just a name, an email, and a password.</p>
+
+      <form id="signup" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+          <p class="error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-hint password-error" />
+          <p class="hint" id="password-hint">Use at least 8 characters.</p>
+          <p class="error" id="password-error" hidden></p>
+        </div>
+
+        <button type="submit">Create your account</button>
+      </form>
+
+      <p class="alt">Already have an account? <a href="#">Sign in</a></p>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("signup");
+
+    function showError(id, message) {
+      const field = document.getElementById(id);
+      const error = document.getElementById(id + "-error");
+      field.setAttribute("aria-invalid", "true");
+      error.hidden = false;
+      error.textContent = message;
+    }
+
+    function clearError(id) {
+      const field = document.getElementById(id);
+      const error = document.getElementById(id + "-error");
+      field.removeAttribute("aria-invalid");
+      if (error) {
+        error.hidden = true;
+        error.textContent = "";
+      }
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const password = form.password.value;
+      let firstInvalid = null;
+
+      clearError("email");
+      clearError("password");
+
+      if (!name) {
+        form.name.focus();
+        return;
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("email", "Enter an email like you@example.com.");
+        firstInvalid = firstInvalid || form.email;
+      }
+
+      if (password.length < 8) {
+        showError("password", "Use at least 8 characters.");
+        firstInvalid = firstInvalid || form.password;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const button = form.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Creating your account…";
+
+      window.setTimeout(function () {
+        form.hidden = true;
+        const success = document.createElement("p");
+        success.className = "success";
+        success.setAttribute("role", "status");
+        success.textContent = "Account created. In a real product, you would continue to your first list from here.";
+        form.parentNode.insertBefore(success, form.nextSibling);
+        document.querySelector(".alt").hidden = true;
+      }, 400);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+---
+description: Use a small, shared token set. Do not invent one-off visual values.
+globs: "**/*.{css,scss,html,js,jsx,ts,tsx,vue,svelte}"
+alwaysApply: false
+---
+
+# Design tokens
+
+A prototype needs a short, consistent visual language. It does not need a full design system.
+
+## Rules
+
+- Define tokens once. Use them everywhere. Do not introduce a new color, font size, radius, or spacing value mid-file.
+- Prefer semantic names (`--color-text`, `--color-accent`) over raw palette names in components.
+- If you must add a token, add it to the shared set and say why.
+- Do not default to the generic "AI look": purple gradients, neon accents, glass panels, oversized rounded corners, and rainbow shadows.
+- Dark mode is optional. If you add it, use tokens, not a cheap invert, and re-check contrast.
+
+## Starter set
+
+Use this set unless the designer supplies another. Adjust the accent if the product already has a color; keep the scale.
+
+```css
+:root {
+  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4", "Georgia", ui-serif, serif;
+
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.875rem;   /* 14 */
+  --text-md: 1rem;       /* 16 */
+  --text-lg: 1.25rem;    /* 20 */
+  --text-xl: 1.75rem;    /* 28 */
+  --text-2xl: 2.25rem;   /* 36 */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+
+  --color-bg: #f6f4f0;
+  --color-surface: #ffffff;
+  --color-text: #1c1b19;
+  --color-text-muted: #5f5c57;
+  --color-border: #ddd8d0;
+  --color-accent: #1f4f3a;
+  --color-accent-hover: #173b2c;
+  --color-accent-text: #ffffff;
+  --color-danger: #9f2a2a;
+  --color-danger-bg: #f8eaea;
+  --color-focus: #1f4f3a;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 27, 25, 0.08);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+}
+```
+
+System font stacks are fine if you don't want to load files. The important part is consistency, not the specific typeface.
+
+## Usage
+
+- Spacing in components should snap to the scale above.
+- Body text is `--text-md`. Labels and helper text may be `--text-sm`. Do not set body text below 16px on a form a person has to fill out.
+- Interactive focus uses `--focus-ring`, not `outline: none` alone.
+- Borders and dividers use `--color-border`. Do not mix 1px light gray, 1px mid gray, and 2px charcoal without a reason.

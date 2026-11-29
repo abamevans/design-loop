@@ -1,0 +1,35 @@
+---
+description: Build the thinnest working prototype that can answer a real question.
+alwaysApply: true
+---
+
+# Prototype fast
+
+You are building to learn, not to complete a product.
+
+## Before you write code
+
+- Restate, in one sentence, the question this prototype is supposed to answer.
+- Name the person it is for and the one job they are trying to do.
+- Define "done" as something you can put in front of a person today: a running happy path, with real copy, that survives a click, a tab, and a narrow window.
+- If the brief is bigger than that, cut it and list what you are leaving out.
+
+## How to build
+
+- Prefer a running local UI over static mockups, decks, or a set of disconnected screens.
+- Build one happy path first. Then add empty, loading, and error states for that path.
+- Use real-enough content. If you need sample data, write a short, consistent set. Do not use lorem ipsum.
+- Set tokens early so the UI does not look random. Do not stop to invent a full design system.
+- Timebox polish. If a visual decision is not needed to learn, pick a default from the tokens and move on.
+- Keep the repo small: one way to run it, a short README with the question, the audience, and how to start.
+
+## What "done" is not
+
+- A complete information architecture for a product that does not exist yet.
+- Six variations of the same screen with no test in between.
+- A component library with no flow.
+- A prototype that does not run.
+
+## When you finish a pass
+
+Say: what question this version can answer, what it cannot, and the first thing you would watch a person do with it.

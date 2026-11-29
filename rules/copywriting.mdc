@@ -1,0 +1,36 @@
+---
+description: Write clear, specific interface copy. No lorem ipsum, no filler.
+alwaysApply: true
+---
+
+# Interface copy
+
+Copy is part of the design. Treat it with the same care as layout.
+
+## Principles
+
+- Say the thing. A headline should tell a person where they are or what they can do.
+- One idea per sentence. Short words. No throat-clearing.
+- Buttons and links are verbs that name the outcome: "Create list", "Send invite", "Save changes".
+- Be specific in error and empty states. "We couldn't save your list. Check your connection and try again." is better than "Something went wrong."
+- Be civil. Don't blame the person. Don't be cutesy in a moment of failure.
+
+## Do not write
+
+- Lorem ipsum, "Text goes here", or "TBD" in a prototype you are going to test.
+- "Click here", "Submit", "OK" as a primary action, or "Learn more" with no target in the words.
+- "Simply", "just", "easily", "quickly", or "delightful". If it is easy, the UI will show it.
+- Marketing claims the product has not earned ("the smartest way to…").
+- All caps sentences, or exclamation points in error messages.
+- Placeholder-only fields. The label stays visible.
+
+## Voice
+
+Plain, confident, human. Write like a competent person talking to another adult. You can be warm without being chirpy.
+
+## Checklist for a screen
+
+- Can you explain the screen by reading only the headings and buttons?
+- Does every error tell the person what to do next?
+- Does the empty state have a first action, not just an illustration and a shrug?
+- Would you be comfortable putting this copy in front of a stranger today?
