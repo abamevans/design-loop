@@ -2,6 +2,8 @@
 
 Answer in a sentence or two. If you cannot point at evidence, write "unknown" and treat that as a no for scoring.
 
+Use these headings word for word. The same six lines are the questions in [scoring.md](scoring.md), [example.md](example.md), and the Cursor rule.
+
 ## Should this exist?
 
 Is there a job that is already happening, badly, without this? Name the current workaround. If the workaround is "nothing, people do not do this", say so.
@@ -24,7 +26,7 @@ If there is no product yet, say what this would commit you to. If there is a pro
 
 ## What is the smallest test?
 
-One path, one audience, one sitting. What would you watch a person do? What would you count? The test should be smaller than a prototype of the whole idea.
+One path, one audience, one sitting. What would you watch a person do? What would you count? If a sitting on something that already exists would answer the question, that sitting is the test. The test should be smaller than a prototype of the whole idea.
 
 ## What would make us stop?
 
@@ -32,4 +34,4 @@ Write the result that ends the work. A stop rule that can never be hit is not a 
 
 ## Outcome
 
-Copy the scores from [scoring.md](scoring.md) and write one line: go, test small, or no. Name the question that decided it.
+Copy the scores from [scoring.md](scoring.md) and write one line: go, test small, or no. Name the question that decided it, using the heading word for word.
