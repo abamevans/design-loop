@@ -1,0 +1,15 @@
+/* Sample tokens. Reference these with var(--token). Do not copy the values. */
+
+:root {
+  --color-text: #1c1917;
+  --color-text-muted: #5c564e;
+  --color-surface: #ffffff;
+  --color-accent: #0f3d32;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --font-size-body: 16px;
+  --font-size-title: 24px;
+}

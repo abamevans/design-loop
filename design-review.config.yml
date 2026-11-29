@@ -1,0 +1,57 @@
+# One blocker fails the pass. Warnings are reported and do not fail it.
+# Set failOn to warn if a warning should fail the pass too.
+
+failOn: blocker
+
+scan:
+  roots:
+    - examples
+  extensions:
+    - .tsx
+    - .jsx
+    - .css
+  ignore:
+    - examples/tokens.css
+
+designSystem:
+  tokens: examples/tokens.css
+  rules:
+    - id: hardcoded-color
+      severity: blocker
+    - id: hardcoded-spacing
+      severity: blocker
+    - id: hardcoded-font-size
+      severity: blocker
+    - id: unknown-component
+      severity: warn
+      allow:
+        - Button
+        - Text
+        - Stack
+        - TextField
+        - Heading
+
+accessibility:
+  rules:
+    - id: missing-label
+      severity: blocker
+    - id: missing-alt
+      severity: blocker
+    - id: clickable-div
+      severity: blocker
+    - id: contrast
+      severity: warn
+      # WCAG 2 AA for body text.
+      minRatio: 4.5
+
+copy:
+  guidelines: examples/guidelines.yml
+  rules:
+    - id: lorem-ipsum
+      severity: blocker
+    - id: placeholder-text
+      severity: warn
+    - id: banned-phrase
+      severity: blocker
+    - id: terminology
+      severity: warn
