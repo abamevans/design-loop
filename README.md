@@ -2,8 +2,6 @@
 
 Building is cheap now. Deciding what deserves to exist is the hard part. This is a gate to run before a prototype, so a team does not spend a sitting on idea slop.
 
-Inspired by Meaghan Choi's UXCon Vienna 2026 talk, [Design Will Never Be the Same](https://www.youtube.com/watch?v=na1OyJ3E7Kc).
-
 ## The four kits
 
 Decide, then build, then review, then ship.
