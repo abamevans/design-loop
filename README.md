@@ -1,17 +1,21 @@
 # should-we-build-this
 
-Building is cheap now. Deciding what deserves to exist is the hard part. This is a gate to run before a prototype, so a team does not spend a sitting on idea slop.
+In a fast-paced world, AI makes building a prototype almost free. Teams flood products with idea slop: features nobody asked for, built just because an agent could scaffold them in an hour. This repo is the first guardrail in the four-repo system. It stops that slop before a single line of code is written.
+
+![Decision gate scorecard. The AI Trip Concierge Chat Widget scores 0 on all six questions and is blocked as idea slop, verdict No. The CampTourz 360-view campsite preview scores 1, 0, 1, 1, 2, 2 and is passed to test small.](assets/decision-gate-example.png)
+
+Same six questions, two pitches. The chat widget has no verified user, no fit with the product, and no stop rule, so the verdict is no. The [CampTourz](https://camptourz.com) 360-view campsite preview names the workaround, the pain before booking, a sitting on the live map, and a stop rule, so the verdict is test small. The filled-in pass is [example.md](example.md).
 
 ## The four kits
 
-Decide, then build, then review, then ship.
+Decide, then build, then review, then ship. Each kit stops one kind of slop.
 
-| Step | Kit | What it is for |
+| Slop | Kit | What it stops |
 |---|---|---|
-| Decide | should-we-build-this (this repo) | Go, test small, or no, before any prototype |
-| Build | [designer-agent-rules](https://github.com/abamevans/designer-agent-rules) | How to build the thin slice once the gate says yes |
-| Review | [design-review-checks](https://github.com/abamevans/design-review-checks) | Design system, accessibility, and copy, checked like tests |
-| Ship | [definition-of-done](https://github.com/abamevans/definition-of-done) | The launch bar, written down, and signed |
+| Idea slop | should-we-build-this (this repo) | A prototype before the gate says go, test small, or no |
+| Interface slop | [designer-agent-rules](https://github.com/abamevans/designer-agent-rules) | A thin slice built without the rules for how to build it, once the gate says yes |
+| Review slop | [design-review-checks](https://github.com/abamevans/design-review-checks) | Design system, accessibility, and copy left unchecked |
+| Shipping slop | [definition-of-done](https://github.com/abamevans/definition-of-done) | A launch with no written bar and no signature |
 
 Test small stops at the test. Definition of done starts when you decide to ship.
 
