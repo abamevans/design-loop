@@ -23,11 +23,14 @@
       --color-text: #1c1b19;
       --color-text-muted: #5f5c57;
       --color-border: #ddd8d0;
+      --color-border-strong: #8a847b;
       --color-accent: #1f4f3a;
       --color-accent-hover: #173b2c;
       --color-accent-text: #ffffff;
       --color-danger: #9f2a2a;
       --color-danger-bg: #f8eaea;
+      --color-success-bg: #eaf3ee;
+      --radius-xs: 2px;
       --radius-sm: 6px;
       --radius-md: 10px;
       --shadow-md: 0 8px 24px rgba(28, 27, 25, 0.08);
@@ -91,12 +94,12 @@
       font-size: var(--text-md);
       color: var(--color-text);
       background: var(--color-surface);
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--color-border-strong);
       border-radius: var(--radius-sm);
       padding: var(--space-3) var(--space-4);
     }
 
-    input:hover { border-color: #c4bfb6; }
+    input:hover { border-color: var(--color-border-strong); }
 
     input:focus {
       outline: none;
@@ -156,13 +159,13 @@
     .alt a:focus {
       outline: none;
       box-shadow: var(--focus-ring);
-      border-radius: 2px;
+      border-radius: var(--radius-xs);
     }
 
     .success {
       margin: 0;
       padding: var(--space-4);
-      background: #eaf3ee;
+      background: var(--color-success-bg);
       border-radius: var(--radius-sm);
     }
 
@@ -175,12 +178,13 @@
   <main>
     <div class="card">
       <h1>Create your account</h1>
-      <p class="lede">Harbor Notes keeps your lists in one place. No account number required. Just a name, an email, and a password.</p>
+      <p class="lede">Harbor Notes keeps your lists in one place. All you need is a name, an email, and a password.</p>
 
       <form id="signup" novalidate>
         <div class="field">
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required />
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+          <p class="error" id="name-error" hidden></p>
         </div>
 
         <div class="field">
@@ -199,7 +203,7 @@
         <button type="submit">Create your account</button>
       </form>
 
-      <p class="alt">Already have an account? <a href="#">Sign in</a></p>
+      <p class="alt">Already have an account? <a href="sign-in.html">Sign in</a></p>
     </div>
   </main>
 
@@ -231,12 +235,13 @@
       const password = form.password.value;
       let firstInvalid = null;
 
+      clearError("name");
       clearError("email");
       clearError("password");
 
       if (!name) {
-        form.name.focus();
-        return;
+        showError("name", "Enter your name.");
+        firstInvalid = form.name;
       }
 
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

@@ -12,7 +12,7 @@ A prototype needs a short, consistent visual language. It does not need a full d
 
 - Define tokens once. Use them everywhere. Do not introduce a new color, font size, radius, or spacing value mid-file.
 - Prefer semantic names (`--color-text`, `--color-accent`) over raw palette names in components.
-- If you must add a token, add it to the shared set and say why.
+- If you must add a token while prototyping, add it to the shared set and say why. At runtime, generated UI does not invent tokens. That split is in `generative-ui.mdc`.
 - Do not default to the generic "AI look": purple gradients, neon accents, glass panels, oversized rounded corners, and rainbow shadows.
 - Dark mode is optional. If you add it, use tokens, not a cheap invert, and re-check contrast.
 
@@ -48,13 +48,16 @@ Use this set unless the designer supplies another. Adjust the accent if the prod
   --color-text: #1c1b19;
   --color-text-muted: #5f5c57;
   --color-border: #ddd8d0;
+  --color-border-strong: #8a847b;
   --color-accent: #1f4f3a;
   --color-accent-hover: #173b2c;
   --color-accent-text: #ffffff;
   --color-danger: #9f2a2a;
   --color-danger-bg: #f8eaea;
+  --color-success-bg: #eaf3ee;
   --color-focus: #1f4f3a;
 
+  --radius-xs: 2px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.06);
@@ -70,4 +73,4 @@ System font stacks are fine if you don't want to load files. The important part 
 - Spacing in components should snap to the scale above.
 - Body text is `--text-md`. Labels and helper text may be `--text-sm`. Do not set body text below 16px on a form a person has to fill out.
 - Interactive focus uses `--focus-ring`, not `outline: none` alone.
-- Borders and dividers use `--color-border`. Do not mix 1px light gray, 1px mid gray, and 2px charcoal without a reason.
+- Dividers use `--color-border`. A control edge that is the only boundary, such as an input, uses `--color-border-strong` so the border is at least 3:1 on white. Do not mix one-off grays.
