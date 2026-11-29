@@ -22,12 +22,14 @@ If you only need help in a visual design tool, this is not that.
 
 **Build to learn.** Start with the question you need answered. Ship the thinnest working version that can answer it. Then decide whether to refine, throw away, or turn it into a product. A stack of untested prototypes is not progress.
 
+**Use generative UI smartly.** Generative UI should meet people in the moment, inside the task they're doing. We used to hand-code every screen. Now the possibilities are infinite, so we design with rules: infinite output under written supervision. Our time goes to solving problems, not fixing AI bugs and sloppy patterns.
+
 ## What's in the kit
 
 | Path | What it is |
 |---|---|
 | `AGENTS.md` / `CLAUDE.md` | Project-level brief to drop in the root of a prototype |
-| `rules/` | Standing Cursor-style `.mdc` rules: speed, quality bar, tokens, accessibility, copy, anti-patterns |
+| `rules/` | Standing Cursor-style `.mdc` rules: speed, quality bar, tokens, accessibility, copy, anti-patterns, generative UI |
 | `prompts/` | Starting points for a single session: kickoff, critique, PRD to prototype, a short usability script |
 | `evals/` | A simple rubric and a filled-in scoring sheet for judging generated UI |
 | `examples/signup-form/` | A tiny before/after you can open in a browser |

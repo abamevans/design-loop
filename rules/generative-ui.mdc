@@ -1,0 +1,16 @@
+---
+description: Guardrails for designing and building interfaces that an AI generates at runtime.
+alwaysApply: false
+---
+
+# Generative UI
+
+Use these when the product itself generates interface for people, not just when an agent writes the prototype. The why lives in the README's "Use generative UI smartly" belief.
+
+## Rules
+
+1. **Context in, interface out.** Define which signals the system may use to decide what to show (the task, the moment, the device) and which it may not.
+2. **A fixed toolkit.** Generated screens are assembled only from approved components and design tokens. Never invent new ones. This is what keeps infinite output under control.
+3. **The person stays in control.** They can always undo, edit, or fall back to a standard view.
+4. **Score before shipping.** Every generated screen is checked against `evals/rubric.md`. A blocker means it doesn't ship.
+5. **Predictable, not random.** The same situation should produce a similar layout, so people don't feel lost.
