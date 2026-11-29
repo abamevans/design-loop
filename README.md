@@ -6,8 +6,6 @@ These checks are the score for [designer-agent-rules](https://github.com/abameva
 
 [Use generative UI smartly](https://github.com/abamevans/designer-agent-rules#philosophy) is the belief that generated UI stays inside written supervision. A fixed toolkit is the design-system check. Accessibility and copy are part of the same pass. One blocker fails it.
 
-Inspired by Meaghan Choi's UXCon Vienna 2026 talk, [Design Will Never Be the Same](https://www.youtube.com/watch?v=na1OyJ3E7Kc).
-
 ## The pass
 
 Write the rule down, then let the check keep it. Taste that lives only in a review comment does not survive the next agent run.
