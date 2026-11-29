@@ -1,0 +1,28 @@
+# Scoring
+
+Score each question 0, 1, or 2. Do not use half points.
+
+| Score | Meaning |
+|---|---|
+| 0 | No, or unknown. You cannot point at evidence. |
+| 1 | Weak. Some evidence, or the evidence is only the builder. |
+| 2 | Yes, with a named person, a time, and a fact. |
+
+| Question | Score | Evidence |
+|---|---|---|
+| Should this exist? |  |  |
+| Is the user real, or is it just you? |  |  |
+| Is it a real, frequent, painful problem? |  |  |
+| Does it fit the product and strategy? |  |  |
+| Is the smallest test actually small? |  |  |
+| Is the stop rule something you could observe? |  |  |
+
+## Outcome
+
+**No.** Any of the first four questions is a 0, and a smaller test would not change that answer. Do not build.
+
+**Test small.** The problem might be real, but a question is still open. Build only the test named in the checklist. Nothing else.
+
+**Go.** Every question is a 2, or a 1 is written down and accepted by name. You still build the smallest test first. Go is not permission to skip the test.
+
+A high total does not upgrade a 0. One empty cell is a no until it is filled.

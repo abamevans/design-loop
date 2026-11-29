@@ -1,0 +1,27 @@
+---
+description: Run a go, test small, or no gate before writing a prototype.
+alwaysApply: true
+---
+
+# Should we build this
+
+Do this before code. Building is cheap. A prototype of the wrong thing is still waste.
+
+## Gate
+
+Score each question 0, 1, or 2 using `scoring.md` in this kit. Unknown is 0.
+
+- Should this exist? Name the workaround people use today.
+- Is the user real, or is it just you? Name someone who is not the builder.
+- Is it a real, frequent, painful problem? Give a time and a cost.
+- Does it fit the product and strategy? If it pulls the product off its job, stop.
+- What is the smallest test? One path, one sitting.
+- What would make us stop? A result you could actually observe.
+
+## Outcome
+
+- **No:** do not scaffold. Say which question is a 0.
+- **Test small:** build only that test. No extra flows.
+- **Go:** the questions are answered. Still start with the smallest test.
+
+An explicit request wins. If the person asked you to run this gate, the gate comes before the build. Companion kits: designer-agent-rules for how to build, design-review-checks for how to score the result.
