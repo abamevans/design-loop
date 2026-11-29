@@ -10,7 +10,7 @@ Follow `AGENTS.md` and the rules in `rules/`.
 
 ## Brief
 
-[Paste the PRD or a 1–2 page brief here.]
+[Paste the PRD or a 1 to 2 page brief here.]
 
 ## How to read the brief
 
@@ -21,7 +21,7 @@ Follow `AGENTS.md` and the rules in `rules/`.
 ## What to build
 
 - A running prototype of the primary flow only
-- Real copy, taken or tightened from the brief — no lorem ipsum
+- Real copy, taken or tightened from the brief. No lorem ipsum.
 - Empty, loading, error, and success states for that flow
 - The token set in `rules/design-tokens.mdc`, unless the brief already specifies a visual language
 - A short README: the question we are testing, how to run it, and a list of what you left out

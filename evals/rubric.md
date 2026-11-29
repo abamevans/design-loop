@@ -1,10 +1,10 @@
 # Generated UI rubric
 
-Score each dimension from 1 to 5. Write one sentence of evidence for each score. If the prototype does not run, do not score the rest — send it back.
+Score each dimension from 1 to 5. Write one sentence of evidence for each score. If the prototype does not run, do not score the rest. Send it back.
 
-**1** — Missing or broken. A person would get stuck or misled.  
-**3** — Acceptable for a learning prototype. The job is possible, with rough edges.  
-**5** — I would put this in front of a person today without apologizing for this dimension.
+**1:** Missing or broken. A person would get stuck or misled.  
+**3:** Acceptable for a learning prototype. The job is possible, with rough edges.  
+**5:** I would put this in front of a person today without apologizing for this dimension.
 
 A **blocker** is anything that prevents completing the task, or that fails basic accessibility (no keyboard path, no labels, contrast below AA, no focus style). One blocker means the pass is not done, even if the average looks fine.
 
@@ -17,7 +17,7 @@ Can a person tell what this screen is and what to do first, in a few seconds?
 Is spacing taken from a consistent scale? Are related items grouped, edges aligned, and the layout free of accidental gaps?
 
 ### 3. States
-Do default, hover, focus, disabled, loading, empty, error, and success states exist where the flow needs them — and do they explain what to do next?
+Do default, hover, focus, disabled, loading, empty, error, and success states exist where the flow needs them, and do they explain what to do next?
 
 ### 4. Accessibility
 Can you complete the path with a keyboard? Are labels visible, contrast at least AA, focus visible, and meaning not conveyed by color alone?

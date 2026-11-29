@@ -12,11 +12,11 @@ Critique this interface against `rules/ui-quality-bar.mdc` and `evals/rubric.md`
 
 ## What I already know is rough
 
-[Optional. Anything you already want called out, or "none — be complete."]
+[Optional. Anything you already want called out, or "none, be complete."]
 
 ## How to respond
 
-1. Score each rubric dimension from 1–5, with one sentence of evidence for each score. Cite what you see, not how it feels.
+1. Score each rubric dimension from 1 to 5, with one sentence of evidence for each score. Cite what you see, not how it feels.
 2. List blockers first (doesn't run, can't complete the task with a keyboard, contrast failures, missing labels, dead primary action).
 3. Then list the highest-leverage fixes, in order, no more than five.
 4. Ask if I want you to apply those fixes. If I do, change only those things and re-score.

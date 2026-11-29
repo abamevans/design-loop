@@ -9,7 +9,7 @@ If a person cannot use the prototype, it cannot teach you much. Build these in o
 
 ## Controls and structure
 
-- Use native elements: `button`, `a`, `input`, `label`, `select`, `textarea`. Do not put `onClick` on a `div` or `span` unless you also add keyboard support, a role, and a focus style — and even then, prefer a native control.
+- Use native elements: `button`, `a`, `input`, `label`, `select`, `textarea`. Do not put `onClick` on a `div` or `span` unless you also add keyboard support, a role, and a focus style. Even then, prefer a native control.
 - Links go somewhere. Buttons do something. Do not swap them for styling convenience.
 - Heading levels go in order. Do not skip from an `h1` to an `h4`.
 - Images that carry meaning have `alt` text. Decorative images have empty `alt`.

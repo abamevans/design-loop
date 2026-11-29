@@ -1,6 +1,6 @@
 # Example scoring sheet
 
-**Prototype:** `examples/signup-form/` — a generic "create an account" screen for a made-up notes app called Harbor Notes.  
+**Prototype:** `examples/signup-form/`, a generic "create an account" screen for a made-up notes app called Harbor Notes.  
 **Job:** Create an account with a name, email, and password, and understand what went wrong if the form is invalid.  
 **Does it run?** Yes. Open `before.html` and `after.html` in a browser.
 
@@ -8,7 +8,7 @@ This sheet is a worked example of the rubric, not a claim about a real product.
 
 ---
 
-## Pass A — `before.html`
+## Pass A: `before.html`
 
 | Dimension | Score | Evidence |
 |---|---|---|
@@ -33,13 +33,13 @@ This sheet is a worked example of the rubric, not a claim about a real product.
 
 ---
 
-## Pass B — `after.html` (after those fixes)
+## Pass B: `after.html` (after those fixes)
 
 | Dimension | Score | Evidence |
 |---|---|---|
 | Hierarchy | 5 | "Create your account" is the first readable line. The form is the only job. The button is clearly primary; "Sign in" is a text link. |
 | Spacing and layout | 5 | Spacing uses the token scale. Label, field, and helper text form a tight group; groups are separated by a larger gap. Edges align. |
-| States | 4 | Default, hover, focus, disabled (with explanation), and a sample error are present. No loading state on submit yet — a remaining gap if we were testing a slow server. |
+| States | 4 | Default, hover, focus, disabled (with explanation), and a sample error are present. No loading state on submit yet. That is a remaining gap if we were testing a slow server. |
 | Accessibility | 5 | Native form and button. Visible labels, `aria-describedby` on the error, visible focus ring, AA contrast, completed the path by keyboard. |
 | Copy | 5 | Heading, button, and error text are specific. The password hint says the requirement before you fail it. No filler. |
 | Responsiveness | 5 | Single column. At 375px the form is readable, targets are large, and nothing scrolls sideways. At 1280px the card stays a comfortable measure. |

@@ -37,7 +37,7 @@ Empty and error states explain what happened and what to do next. Disabled contr
 
 - Text and interactive contrast meets WCAG AA as a floor.
 - Focus is always visible and does not rely on color alone.
-- Controls are real buttons, links, and inputs — not clickable `div`s.
+- Controls are real buttons, links, and inputs, not clickable `div`s.
 - Form fields have visible labels. Errors are tied to the field.
 - Tab order matches the visual order. Hit targets are large enough to use.
 - Headings are in order. Meaning is not conveyed by color alone.

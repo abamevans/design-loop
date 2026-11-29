@@ -2,7 +2,7 @@
 
 A practical kit of rules, prompts, and evaluation sheets for product designers who build with AI coding agents.
 
-This is how I brief an agent when I want to go from a question to a working prototype — and I want the result to look designed, not generated. It is not a design system. It is a way to put your taste in writing so a model can be held to it.
+This is how I brief an agent when I want to go from a question to a working prototype, and I want the result to look designed, not generated. It is not a design system. It is a way to put your taste in writing so a model can be held to it.
 
 I use these with Cursor and Claude Code. They will work with any agent that can read a project file.
 
@@ -57,7 +57,7 @@ Treat `AGENTS.md` as the project brief. The files in `rules/` are the standing q
 1. Write the question I want to answer in one sentence, plus who it's for and what "done" means.
 2. Point the agent at `prompts/kickoff-prototype.md` and the rules. Ask for one happy path that actually runs.
 3. Use the thing. Click it. Tab through it. Resize it.
-4. Score it against the rubric. Anything below a 3, or a prototype that doesn't run, goes back with specific misses — not "make it nicer."
+4. Score it against the rubric. Anything below a 3, or a prototype that doesn't run, goes back with specific misses, not "make it nicer."
 5. Stop when I have learned what I came to learn. Don't let the agent keep decorating.
 
 The evals are also useful when you are designing a product that *generates* UI. Before you can teach a model what good output looks like, you need a written bar and a way to score it. The rubric in `evals/` is a starting point for that conversation, using a made-up interface, not a production design system.
