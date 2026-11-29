@@ -16,11 +16,11 @@ If you only need help in a visual design tool, this is not that.
 
 **Prototype in code.** If you are testing an interaction, a flow, or a new kind of interface, a picture of the interface is not the prototype. Build something you can use. Keep it small enough to finish in a sitting.
 
-**Taste is a set of rules.** "Make it feel premium" is not a brief. Spacing, hierarchy, states, copy, and accessibility are. Write the bar down. An agent can only hit a target you can describe.
+**Taste is a set of rules.** "Make it feel premium" is not a brief. Spacing, hierarchy, states, copy, and accessibility are. Write the bar down. An agent can only hit a target you can describe. An explicit request is the floor: if someone asks for a table, they get a table, and taste only fills in around that.
 
 **Evaluate what you get.** Don't accept the first pass because it looks busy and modern. Score it. Write down what failed. Send the misses back. The loop is: generate, evaluate, tighten the rules, generate again.
 
-**Build to learn.** Start with the question you need answered. Ship the thinnest working version that can answer it. Then decide whether to refine, throw away, or turn it into a product. A stack of untested prototypes is not progress.
+**Build to learn.** Start with the question you need answered. Ship the thinnest working version that can answer it. Then decide whether to refine, throw away, or turn it into a product. A stack of untested prototypes is not progress. Speed is cheap now. The constraint is vision and taste.
 
 **Use generative UI smartly.** Generative UI should meet people in the moment, inside the task they're doing. We used to hand-code every screen. Now the possibilities are infinite, so we design with rules: infinite output under written supervision. Our time goes to solving problems, not fixing AI bugs and sloppy patterns.
 
@@ -29,7 +29,7 @@ If you only need help in a visual design tool, this is not that.
 | Path | What it is |
 |---|---|
 | `AGENTS.md` / `CLAUDE.md` | Project-level brief to drop in the root of a prototype |
-| `rules/` | Standing Cursor-style `.mdc` rules: speed, quality bar, tokens, accessibility, copy, anti-patterns, generative UI |
+| `rules/` | Standing Cursor-style `.mdc` rules: building to learn, quality bar, tokens, accessibility, copy, anti-patterns, generative UI |
 | `prompts/` | Starting points for a single session: kickoff, critique, PRD to prototype, a short usability script |
 | `evals/` | A simple rubric and a filled-in scoring sheet for judging generated UI |
 | `examples/signup-form/` | A tiny before/after you can open in a browser |
@@ -38,14 +38,17 @@ If you only need help in a visual design tool, this is not that.
 
 ### Cursor
 
-1. Copy the files in `rules/` into your project's `.cursor/rules/` directory.
-2. Open a new agent chat and paste `prompts/kickoff-prototype.md`. Fill in the blanks at the top.
-3. When you have a screen, run `prompts/critique-a-screen.md`, or score it with `evals/rubric.md`.
+Keep this kit together. Put it in the project as `design-rules/` so `rules/`, `prompts/`, `evals/`, `AGENTS.md`, and `CLAUDE.md` stay next to each other. Paths in the brief assume that layout.
+
+Also copy `design-rules/rules/*.mdc` into `.cursor/rules/` so Cursor loads them. Those copies refer to each other by file name (`design-tokens.mdc`, `prototype-to-learn.mdc`). They still point at `evals/rubric.md` from the kit root, so do not copy the `.mdc` files alone and drop `evals/`.
+
+1. Open a new agent chat and paste `prompts/kickoff-prototype.md`. Fill in the blanks at the top.
+2. When you have a screen, run `prompts/critique-a-screen.md`, or score it with `evals/rubric.md`.
 
 ### Claude Code
 
-1. Copy `CLAUDE.md` to the root of your project (or merge it with one you already have).
-2. Keep the `rules/` files nearby, or paste the relevant rule at the start of a session.
+1. Copy `CLAUDE.md` to the root of your project (or merge it with one you already have), and keep the rest of the kit in `design-rules/`.
+2. Point the session at `design-rules/rules/`, or paste the relevant rule at the start.
 3. Use the same prompts and evals as above.
 
 ### Any other agent

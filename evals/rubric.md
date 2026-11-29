@@ -30,7 +30,9 @@ Does the screen work at ~375px and ~1280px without horizontal scroll, clipped co
 
 ## Overall
 
-- Average the six scores if you want a single number. It is a conversation tool, not a grade.
+Quality is accuracy times fit. Accuracy asks: did this do the job the person actually had? Fit asks: is this the right format for this moment? A zero on either one sinks the work. A polished screen that answers the wrong question fails. A correct answer in the wrong format fails.
+
+- You can average the six scores for a conversation. The average does not rescue a zero on accuracy or fit, and it does not rescue a blocker.
 - List blockers separately.
 - List at most five fixes, highest leverage first.
 - Re-score after the next pass. The point is the loop, not the number.
