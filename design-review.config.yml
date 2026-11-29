@@ -9,6 +9,7 @@ scan:
   extensions:
     - .tsx
     - .jsx
+    - .html
     - .css
   ignore:
     - examples/tokens.css

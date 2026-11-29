@@ -18,7 +18,7 @@ export function runAccessibility(files: SourceFile[], config: Config, tokens: To
   const findings: Finding[] = [];
 
   for (const file of files) {
-    if (!file.path.endsWith(".tsx") && !file.path.endsWith(".jsx")) continue;
+    if (!isMarkup(file.path)) continue;
     const tags = jsxTags(file.text);
     const linkedIds = forTargets(tags);
 
@@ -165,6 +165,10 @@ function attributeRaw(tag: Tag, name: string): string | null {
 
 function hasAttribute(tag: Tag, name: string): boolean {
   return readAttributes(tag.attributes).some((attr) => attr.name.toLowerCase() === name.toLowerCase());
+}
+
+function isMarkup(filePath: string): boolean {
+  return filePath.endsWith(".tsx") || filePath.endsWith(".jsx") || filePath.endsWith(".html");
 }
 
 function ruleById(rules: Rule[], id: string): Rule | undefined {

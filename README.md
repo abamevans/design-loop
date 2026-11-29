@@ -16,7 +16,9 @@ The rules in `generative-ui.mdc` map onto the checks. A fixed toolkit is the des
 
 The report lists the file, the line, the severity, the rule, and what to change. Exit code `1` means the pass failed. Exit code `0` means there was no blocker. Warnings are printed either way. With `failOn: blocker`, one blocker fails the pass. Set `failOn: warn` if a warning should fail it too.
 
-The checks read source and print findings in the terminal. Accessibility covers the same kinds of mistakes as axe-core and eslint-plugin-jsx-a11y: a control with no label, an image with no alt, a `div` or `span` with `onClick`, and text contrast below the configured ratio. The sample uses 4.5, the WCAG AA ratio for body text.
+The checks read source and print findings in the terminal. Accessibility covers the same kinds of mistakes as axe-core and eslint-plugin-jsx-a11y: a control with no label, an image with no alt, a `div` or `span` with `onClick`, and text contrast below the configured ratio. The sample uses 4.5, the WCAG AA ratio for body text. Label, alt, and clickable-element checks read `.tsx`, `.jsx`, and `.html`. Contrast reads an element's own inline style, not a rule in a stylesheet.
+
+A read-only pass on two live sites showed the gap. On the portfolio source (`adamevans.us`, Vite and React), the JSX checks ran: inline colors, spacing, and type failed against that site's own variables, six divs had `onClick`, and the password field had no label. Contrast reported no failure, and copy was clean against the sample guidelines. On `camptourz.com`, which is static HTML and CSS, color, spacing, and type failed inside `style.css` (645 blockers). Copy on the home, explore, and campgrounds pages was clean. Before this pass, label, alt, clickable div, and contrast did not run on HTML at all. Stylesheet contrast still does not run.
 
 Design system:
 
