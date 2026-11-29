@@ -50,6 +50,27 @@ Keep exploring. `exploreRate` is the share of generations that try a different p
 npm run interaction
 ```
 
+## Interaction SDK
+
+`packages/interaction-sdk` is a second module, and the one a product installs. It is an npm package (`interaction-sdk`) with a build and public exports. This repo does not publish it.
+
+It records how a person uses generated UI on a site and in chat. Implicit signals are visibility, dwell, clicks, edits, undos, and dismissals. Explicit signals are thumbs up, thumbs down, and a short note. `getPreferences(userId)` turns those into a profile: components and layouts ranked by score, a preferred density, and whether the person engages more on the site or in chat.
+
+A generator reads that profile to bias the next choice. The bias stays inside the fixed toolkit and the predictable-layout rule from `generative-ui.mdc`. You pass `approvedComponents` and `approvedLayouts`. Scores are kept only for those ids. A component the toolkit does not list, even one a person clicked, is left out of the profile. The SDK does not invent a new component or a new layout. It reorders approved ones.
+
+The in-repo module above is a separate demo of the choice rules. This package is the memory a generator reads. An explicit format request still wins. The profile only fills in taste when the person did not ask.
+
+Storage is a small interface: `append`, `list`, `deleteUser`, and `purgeOlderThan`. The default is in-memory. `createLocalStorageAdapter` is the browser default. A server store implements `ServerStorageAdapter` with the same four methods.
+
+Privacy is on by default. `setConsent(userId, true)` is required before anything is stored. Events carry an opaque `userId`, not a name, email, or phone number, and feedback that contains either is rejected. `retentionDays` drops old events (the default is 30). `deleteUserData(userId)` erases that person, including consent.
+
+The event shape is `schema/interaction-event.schema.json`, with the same fields in the TypeScript types. `examples/TrackedRegion.tsx` is a site wrapper for visibility, dwell, and clicks. `examples/ChatMessage.tsx` records edits, undos, dismissals, thumbs, and a short note on a chat message.
+
+```bash
+npm test
+npm run build -w interaction-sdk
+```
+
 ## Quick start
 
 Node 22 or newer.
@@ -58,9 +79,10 @@ Node 22 or newer.
 npm install
 npm run design-review
 npm run interaction
+npm test
 ```
 
-`npm run design-review` exits `1` on this repo because the sample card has blockers. That is the check working. `npm run interaction` exits `0`. Point `scan.roots` at your own UI, and point `designSystem.tokens` and `copy.guidelines` at your own files, when you use it in another project.
+`npm run design-review` exits `1` on this repo because the sample card has blockers. That is the check working. `npm run interaction` and `npm test` exit `0`. Point `scan.roots` at your own UI, and point `designSystem.tokens` and `copy.guidelines` at your own files, when you use it in another project.
 
 ## CI
 
@@ -77,6 +99,7 @@ checks/design-system/                    tokens and known components
 checks/accessibility/                    labels, alt, clickable divs, contrast
 checks/copy/                             lorem, placeholders, banned phrases, terminology
 interaction/                             presentation choice: explicit, learned, exploring
+packages/interaction-sdk/                installable tracker and getPreferences profile
 examples/                                sample components, tokens, content guidelines
 .github/workflows/design-review.yml      pull request workflow
 ```

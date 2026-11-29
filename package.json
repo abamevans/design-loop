@@ -2,17 +2,21 @@
   "name": "design-review-checks",
   "version": "0.1.0",
   "private": true,
-  "description": "Design-review checks for pull requests, and a small interaction module for choosing a presentation.",
+  "description": "Design-review checks for pull requests, an in-repo presentation chooser, and an installable interaction SDK.",
   "license": "MIT",
   "author": "Adam Evans",
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "design-review": "node --experimental-strip-types src/run.ts",
     "interaction": "node --experimental-strip-types interaction/demo.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "npm test -w interaction-sdk",
+    "typecheck": "tsc --noEmit && npm run typecheck -w interaction-sdk"
   },
   "dependencies": {
     "yaml": "^2.8.1"
