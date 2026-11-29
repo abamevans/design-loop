@@ -1,0 +1,29 @@
+---
+description: Run a go, test small, or no gate before writing a prototype.
+alwaysApply: true
+---
+
+# Should we build this
+
+Do this before code. Building is cheap. A prototype of the wrong thing is still waste.
+
+Read `checklist.md` and `scoring.md` in this kit. Answer the questions below word for word. If a cell has no evidence, score it 0 and write "unknown".
+
+## Questions
+
+- Should this exist? Name the workaround people use today.
+- Is the user real, or is it just you? Name someone who is not the builder.
+- Is it a real, frequent, painful problem? Give a time and a cost.
+- Does it fit the product and strategy? A good idea that pulls the product off its job is a no.
+- What is the smallest test? One path, one audience, one sitting. A sitting on something that already exists counts.
+- What would make us stop? A result you could observe. A stop rule that can never be hit is not a rule.
+
+## Outcome
+
+- **No.** Any of the first four questions is a 0, and a smaller test would not change that answer. Do not scaffold. Say which question failed.
+- **Test small.** The problem might be real, but a question is still open. Build only the test named in the checklist. No accounts, settings, or a second flow. If that test is a sitting, the sitting is the whole build.
+- **Go.** Every question is a 2, or a 1 is written down and accepted by name. You still build the smallest test first. Go is not permission to skip the test.
+
+An explicit request wins. If the person asked you to run this gate, the gate comes before the build.
+
+Then: [designer-agent-rules](https://github.com/abamevans/designer-agent-rules) for how to build the slice, [design-review-checks](https://github.com/abamevans/design-review-checks) before you call the slice done, and [definition-of-done](https://github.com/abamevans/definition-of-done) only when it is time to ship.
