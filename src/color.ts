@@ -9,7 +9,7 @@ export interface NormalizedColor {
 const HEX =
   /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g;
 const RGB =
-  /rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([0-9.]+)\s*)?\)/gi;
+  /rgba?\(\s*(\d{1,3})(?:\s*,\s*|\s+)(\d{1,3})(?:\s*,\s*|\s+)(\d{1,3})\s*(?:(?:,|\/)\s*([0-9.]+%?)\s*)?\)/gi;
 const HSL = /hsla?\([^)]*\)/gi;
 
 export function colorLiterals(value: string): NormalizedColor[] {
@@ -84,8 +84,17 @@ function rgbToHex(match: RegExpMatchArray): string | null {
   const green = channel(match[2]);
   const blue = channel(match[3]);
   if (red === null || green === null || blue === null) return null;
-  if (match[4] !== undefined && Number(match[4]) < 1) return null;
+  if (match[4] !== undefined && !isOpaqueAlpha(match[4])) return null;
   return `#${toHex(red)}${toHex(green)}${toHex(blue)}`;
+}
+
+function isOpaqueAlpha(alpha: string): boolean {
+  if (alpha.endsWith("%")) {
+    const percent = Number(alpha.slice(0, -1));
+    return Number.isFinite(percent) && percent >= 100;
+  }
+  const value = Number(alpha);
+  return Number.isFinite(value) && value >= 1;
 }
 
 function channel(value: string | undefined): number | null {

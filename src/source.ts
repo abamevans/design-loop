@@ -341,7 +341,16 @@ function isJsxStart(source: string, index: number): boolean {
   let previous = index - 1;
   while (previous >= 0 && /[ \t]/.test(source[previous] ?? "")) previous -= 1;
   if (previous < 0) return true;
-  return !/[A-Za-z0-9_$]/.test(source[previous] ?? "");
+  if (!/[A-Za-z0-9_$]/.test(source[previous] ?? "")) return true;
+  // `return <div>` is JSX. `count < 3` and `Array<T>` are not.
+  const word = identifierEndingAt(source, previous);
+  return word === "return" || word === "throw" || word === "yield" || word === "case";
+}
+
+function identifierEndingAt(source: string, end: number): string {
+  let start = end;
+  while (start >= 0 && /[A-Za-z0-9_$]/.test(source[start] ?? "")) start -= 1;
+  return source.slice(start + 1, end + 1);
 }
 
 function popStack(stack: string[], name: string): void {

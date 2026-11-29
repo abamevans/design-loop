@@ -1,40 +1,137 @@
 # design-review-checks
 
-Design decisions should fail a pull request the same way a broken test does. This repo checks three things on every pull request: the design system, accessibility, and copy.
+A design miss should fail the pull request the same way a broken test does. This repo checks the design system, accessibility, and copy.
+
+These checks are the score for [designer-agent-rules](https://github.com/abamevans/designer-agent-rules). Run [should-we-build-this](https://github.com/abamevans/should-we-build-this) before you build. Sign [definition-of-done](https://github.com/abamevans/definition-of-done) when you ship.
+
+[Use generative UI smartly](https://github.com/abamevans/designer-agent-rules#philosophy) is the belief that generated UI stays inside written supervision. A fixed toolkit is the design-system check. Accessibility and copy are part of the same pass. One blocker fails it.
 
 Inspired by Meaghan Choi's UXCon Vienna 2026 talk, [Design Will Never Be the Same](https://www.youtube.com/watch?v=na1OyJ3E7Kc).
 
-## Philosophy
+## The pass
 
-[Use generative UI smartly](https://github.com/abamevans/designer-agent-rules#philosophy) is the fifth belief in the companion repo [designer-agent-rules](https://github.com/abamevans/designer-agent-rules#philosophy). That belief describes written supervision of generated UI. These checks are that supervision.
+Write the rule down, then let the check keep it. Taste that lives only in a review comment does not survive the next agent run.
 
-The rules in `generative-ui.mdc` map onto the checks. A fixed toolkit is the design-system check: color, spacing, and type come from the tokens file, and components come from the allow list. A score before shipping is the pass itself. Accessibility and copy are part of that score. One blocker fails the pass.
+`npm run design-review` reads `design-review.config.yml`, loads the tokens and the content guidelines, and scans `scan.roots`. Each rule is `blocker` or `warn`. The report lists the file, the line, the severity, the rule, and what to change.
 
-## How it works
+Exit code `1` means the pass failed. Exit code `0` means there was no blocker. Warnings are printed either way. With `failOn: blocker`, one blocker fails the pass. Set `failOn: warn` if a warning should fail it too.
 
-`npm run design-review` reads `design-review.config.yml`, loads the tokens file and the content guidelines, and scans the paths under `scan`. Each folder in `checks/` is one area. The config turns rules on and sets each one to `blocker` or `warn`.
+## What it checks
 
-The report lists the file, the line, the severity, the rule, and what to change. Exit code `1` means the pass failed. Exit code `0` means there was no blocker. Warnings are printed either way. With `failOn: blocker`, one blocker fails the pass. Set `failOn: warn` if a warning should fail it too.
+### Design system
 
-The checks read source and print findings in the terminal. Accessibility covers the same kinds of mistakes as axe-core and eslint-plugin-jsx-a11y: a control with no label, an image with no alt, a `div` or `span` with `onClick`, and text contrast below the configured ratio. The sample uses 4.5, the WCAG AA ratio for body text. Label, alt, and clickable-element checks read `.tsx`, `.jsx`, and `.html`. Contrast reads an element's own inline style, not a rule in a stylesheet.
+Color, spacing, and type come from the tokens file. A raw value fails.
 
-A read-only pass on two live sites showed the gap. On the portfolio source (`adamevans.us`, Vite and React), the JSX checks ran: inline colors, spacing, and type failed against that site's own variables, six divs had `onClick`, and the password field had no label. Contrast reported no failure, and copy was clean against the sample guidelines. On `camptourz.com`, which is static HTML and CSS, color, spacing, and type failed inside `style.css` (645 blockers). Copy on the home, explore, and campgrounds pages was clean. Before this pass, label, alt, clickable div, and contrast did not run on HTML at all. Stylesheet contrast still does not run.
-
-Design system:
-
-- Hex, `rgb()`, and `hsl()` that are written out instead of `var(--token)`
-- Padding, margin, gap, and inset values that are not spacing tokens
-- `font-size` and `fontSize` values that are not font-size tokens
+- Hex, `rgb()`, and `hsl()` written out instead of `var(--token)`.
+- Padding, margin, gap, and inset values that are not spacing tokens.
+- `font-size` and `fontSize` values that are not font-size tokens.
 - Uppercase JSX tags that are not on the allow list. Lowercase HTML is allowed.
 
-Copy, from the content guideline list:
+Border radius is its own decision. `border-radius`, `rounded-*`, and a `--radius-*` token often share a number with the spacing scale. A padding of `12px` suggests `--space-3` when that token exists. The radius token stays on the radius scale.
 
-- Lorem ipsum and other dummy copy
-- Placeholder copy
-- Banned phrases
-- Terminology on the avoid list
+### Tailwind
 
-`examples/SignupCard.tsx` breaks these rules on purpose. `examples/SignInButton.tsx` is the same kind of control written with tokens, a known component, a label, alt text, and approved copy. It should produce no findings.
+Brackets are raw values.
+
+- `bg-[#fff]` and `text-[#111]` are color.
+- `p-[13px]` and `gap-[17px]` are spacing.
+- `text-[11px]` is type.
+- `rounded-[8px]` is radius, so it is not a spacing finding.
+- `p-[var(--space-3)]` and `bg-[var(--color-surface)]` are tokens.
+
+Named utilities such as `p-4` and `bg-surface` are your theme. Set `designSystem.theme` when an off-list name should fail. A star covers named classes only: `p-*` allows `p-4` and still rejects `p-[13px]`.
+
+### Accessibility
+
+The same kinds of mistakes as axe-core and eslint-plugin-jsx-a11y, read from source:
+
+- A control with no label.
+- An image with no alt. `alt=""` is fine when the image is decorative.
+- A `div` or `span` with `onClick`. Use a button.
+- Text contrast below the configured ratio. The sample uses 4.5, the WCAG AA ratio for body text.
+
+Label, alt, and clickable-element checks read `.tsx`, `.jsx`, and `.html`. Contrast reads an element's own inline style, not a rule in a stylesheet.
+
+### Copy
+
+From the content guideline list, matched case-insensitively, on word boundaries:
+
+- Lorem ipsum and other dummy copy.
+- Placeholder copy.
+- Banned phrases.
+- Terminology on the avoid list.
+
+## Config
+
+`design-review.config.yml` is the site config. Point `scan.roots` at your UI, `designSystem.tokens` at your tokens, and `copy.guidelines` at your word list.
+
+Ignored paths can be a file, a directory, or a glob (`vendor`, `**/dist/**`, `**/*.min.css`). The tokens file and the guidelines file are ignored for you, so the token values are not findings.
+
+Prefixes tell scales apart when a length could be either. Radius prefixes are never spacing. Names that already say radius (`--radius-`, `--radii-`, `--rounded-`, or a `radius` segment) stay out of the spacing map even if you set no prefixes. Add a prefix when the scale uses a shorter name, such as `--r-` or `--pad-`.
+
+```yaml
+designSystem:
+  tokens: tokens.css
+  prefixes:
+    color: ["--color-", "--brand-"]
+    spacing: ["--space-", "--pad-"]
+    fontSize: ["--font-size-", "--fs-"]
+    radius: ["--radius-", "--r-"]
+  theme:
+    - bg-surface
+    - text-ink
+    - p-*
+    - px-*
+    - gap-*
+    - rounded-*
+```
+
+## Baseline
+
+An existing product should not start at zero. Record the current findings, commit the file, and fail the pull request only when something new appears.
+
+```bash
+npm run design-review -- --update-baseline
+npm run design-review -- --baseline
+```
+
+`--update-baseline` writes `design-review.baseline.json` next to the config and exits 0, even when the tree is full of blockers. `--baseline` compares. Pass a path after either flag to use a different file.
+
+A finding already in the baseline is kept. Fixing one does not fail the run. Adding one does. The match is the file, the rule, and the message. The line is not part of the match, so a finding that moves stays quiet. A second copy of the same message is new. `--update-baseline` rewrites the file. It does not append.
+
+This repo does not commit a baseline. `examples/SignupCard.tsx` is wrong on purpose, and `npm run design-review` exits 1. The tests assert the blockers and the warnings. CI runs the tests, so `main` stays green.
+
+## Sample
+
+`examples/SignupCard.tsx` breaks the rules on purpose: raw color, spacing, and type, an unknown component, a clickable div, a missing label, a missing alt, weak contrast, dummy copy, a banned phrase, and an off-list term.
+
+`examples/SignInButton.tsx` is the same kind of control written with tokens, a known component, a label, alt text, and approved copy. It produces no findings.
+
+## Quick start
+
+Node 22 or newer.
+
+```bash
+npm install
+npm test
+npm run design-review
+npm run interaction
+```
+
+`npm test` and `npm run typecheck` exit 0. `npm run design-review` exits 1 on this repo because the sample card has blockers. That is the check working.
+
+## CI
+
+`.github/workflows/design-review.yml` runs `npm test` and `npm run typecheck` on pull requests and on `main`.
+
+In a product repo, fail the job on the review:
+
+```yaml
+- run: npm ci
+- run: npm run design-review -- --baseline
+```
+
+Drop `--baseline` when the codebase is already clean and every blocker should fail.
 
 ## Interaction module
 
@@ -73,39 +170,29 @@ npm test
 npm run build -w interaction-sdk
 ```
 
-## Quick start
+## Related
 
-Node 22 or newer.
-
-```bash
-npm install
-npm run design-review
-npm run interaction
-npm test
-```
-
-`npm run design-review` exits `1` on this repo because the sample card has blockers. That is the check working. `npm run interaction` and `npm test` exit `0`. Point `scan.roots` at your own UI, and point `designSystem.tokens` and `copy.guidelines` at your own files, when you use it in another project.
-
-## CI
-
-`.github/workflows/design-review.yml` runs `npm run design-review` on every pull request. The job uses the same exit code as the local command.
-
-This repo's sample fails on purpose, so a pull request that still scans `examples/` will fail the check.
+- [designer-agent-rules](https://github.com/abamevans/designer-agent-rules): how to brief an agent before it builds.
+- [should-we-build-this](https://github.com/abamevans/should-we-build-this): the gate before a prototype.
+- [definition-of-done](https://github.com/abamevans/definition-of-done): the bar you sign when you ship.
 
 ## Folder overview
 
 ```
-design-review.config.yml                 tokens, rules, severities
-src/                                     runner and report
-checks/design-system/                    tokens and known components
+design-review.config.yml                 tokens, rules, severities, prefixes
+src/                                     runner, baseline, report
+checks/design-system/                    tokens, Tailwind values, known components
 checks/accessibility/                    labels, alt, clickable divs, contrast
 checks/copy/                             lorem, placeholders, banned phrases, terminology
+test/                                    unit tests, including the sample card
 interaction/                             presentation choice: explicit, learned, exploring
 packages/interaction-sdk/                installable tracker and getPreferences profile
 examples/                                sample components, tokens, content guidelines
-.github/workflows/design-review.yml      pull request workflow
+.github/workflows/design-review.yml      test workflow
 ```
 
 ## License
 
 MIT. Copyright (c) 2026 Adam Evans.
+
+Personal site: [adamevans.us](https://adamevans.us)

@@ -15,7 +15,7 @@
   "scripts": {
     "design-review": "node --experimental-strip-types src/run.ts",
     "interaction": "node --experimental-strip-types interaction/demo.ts",
-    "test": "npm test -w interaction-sdk",
+    "test": "node --experimental-strip-types --test test/*.test.ts && npm test -w interaction-sdk",
     "typecheck": "tsc --noEmit && npm run typecheck -w interaction-sdk"
   },
   "dependencies": {

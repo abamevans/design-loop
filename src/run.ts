@@ -1,19 +1,105 @@
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { runAccessibility } from "../checks/accessibility/check.ts";
 import { runCopy } from "../checks/copy/check.ts";
 import { runDesignSystem } from "../checks/design-system/check.ts";
+import { applyBaseline, loadBaseline, saveBaseline } from "./baseline.ts";
 import { loadConfig } from "./config.ts";
 import { ReviewError } from "./errors.ts";
 import { collectFiles } from "./files.ts";
 import { loadGuidelines } from "./guidelines.ts";
-import { report } from "./report.ts";
+import { report, uniqueFindings } from "./report.ts";
 import { loadTokens } from "./tokens.ts";
+import type { Finding, Severity, SourceFile } from "./types.ts";
+
+const USAGE = `Usage: npm run design-review [-- --config design-review.config.yml]
+       npm run design-review [-- --update-baseline [file]]
+       npm run design-review [-- --baseline [file]]`;
+
+export interface Evaluation {
+  files: SourceFile[];
+  findings: Finding[];
+  reported: Finding[];
+  suppressed: number;
+  failed: boolean;
+  recorded: boolean;
+  baselinePath: string | null;
+  baselineDisplay: string | null;
+  failOn: Severity;
+}
+
+export function evaluate(cwd: string, argv: string[]): Evaluation {
+  const configFlag = argv.indexOf("--config");
+  const configArg = configFlag >= 0 ? argv[configFlag + 1] : "design-review.config.yml";
+  if (!configArg || configArg.startsWith("-")) throw new ReviewError("Pass a file after --config.");
+
+  const update = readOption(argv, "--update-baseline");
+  const baseline = readOption(argv, "--baseline");
+  const config = loadConfig(path.resolve(cwd, configArg));
+  const tokens = loadTokens(
+    config.designSystem.tokensPath,
+    config.designSystem.tokensDisplay,
+    config.designSystem.prefixes,
+  );
+  const guidelines = loadGuidelines(config.copy.guidelinesPath, config.copy.guidelinesDisplay);
+  const files = collectFiles(config, cwd);
+  const findings = [
+    ...runDesignSystem(files, config, tokens),
+    ...runAccessibility(files, config, tokens),
+    ...runCopy(files, config, guidelines),
+  ];
+
+  if (!update.present && !baseline.present) {
+    return {
+      files,
+      findings,
+      reported: findings,
+      suppressed: 0,
+      failed: fails(findings, config.failOn),
+      recorded: false,
+      baselinePath: null,
+      baselineDisplay: null,
+      failOn: config.failOn,
+    };
+  }
+
+  const baselinePath = resolveBaselinePath(cwd, config.path, update.value ?? baseline.value);
+  const baselineDisplay = displayPath(cwd, baselinePath);
+  if (update.present) {
+    saveBaseline(baselinePath, findings);
+    return {
+      files,
+      findings,
+      reported: findings,
+      suppressed: 0,
+      failed: false,
+      recorded: true,
+      baselinePath,
+      baselineDisplay,
+      failOn: config.failOn,
+    };
+  }
+
+  const loaded = loadBaseline(baselinePath, baselineDisplay);
+  const applied = applyBaseline(findings, loaded);
+  return {
+    files,
+    findings,
+    reported: applied.fresh,
+    suppressed: applied.suppressed,
+    failed: fails(applied.fresh, config.failOn),
+    recorded: false,
+    baselinePath,
+    baselineDisplay,
+    failOn: config.failOn,
+  };
+}
 
 function main(): number {
   const argv = process.argv.slice(2);
   if (argv.includes("--help") || argv.includes("-h")) {
-    console.log("Usage: npm run design-review [-- --config design-review.config.yml]");
+    console.log(USAGE);
     return 0;
   }
 
@@ -22,32 +108,57 @@ function main(): number {
     throw new ReviewError("design-review needs Node 22 or newer.");
   }
 
-  const configFlag = argv.indexOf("--config");
-  const configArg = configFlag >= 0 ? argv[configFlag + 1] : "design-review.config.yml";
-  if (!configArg) throw new ReviewError("Pass a file after --config.");
-
-  const cwd = process.cwd();
-  const config = loadConfig(path.resolve(cwd, configArg));
-  const tokens = loadTokens(config.designSystem.tokensPath, config.designSystem.tokensDisplay);
-  const guidelines = loadGuidelines(config.copy.guidelinesPath, config.copy.guidelinesDisplay);
-  const files = collectFiles(config, cwd);
-  const findings = [
-    ...runDesignSystem(files, config, tokens),
-    ...runAccessibility(files, config, tokens),
-    ...runCopy(files, config, guidelines),
-  ];
-  return report(files, findings, config.failOn) ? 1 : 0;
+  const evaluation = evaluate(process.cwd(), argv);
+  const failed = report(evaluation.files, evaluation.reported, evaluation.failOn, {
+    baseline: evaluation.baselineDisplay,
+    suppressed: evaluation.suppressed,
+    recorded: evaluation.recorded,
+  });
+  return failed ? 1 : 0;
 }
 
-try {
-  process.exit(main());
-} catch (error) {
-  if (error instanceof ReviewError) {
-    console.error(error.message);
-  } else if (error instanceof Error) {
-    console.error(error.stack ?? error.message);
-  } else {
-    console.error(String(error));
+function readOption(argv: string[], name: string): { present: boolean; value: string | null } {
+  const index = argv.indexOf(name);
+  if (index < 0) return { present: false, value: null };
+  const next = argv[index + 1];
+  if (next === undefined || next.startsWith("-")) return { present: true, value: null };
+  return { present: true, value: next };
+}
+
+function resolveBaselinePath(cwd: string, configPath: string, given: string | null): string {
+  if (given) return path.resolve(cwd, given);
+  return path.join(path.dirname(configPath), "design-review.baseline.json");
+}
+
+function displayPath(cwd: string, absolute: string): string {
+  const relative = path.relative(cwd, absolute);
+  if (relative.startsWith("..") || path.isAbsolute(relative)) return absolute;
+  return relative.split(path.sep).join("/");
+}
+
+function fails(findings: Finding[], failOn: Severity): boolean {
+  const unique = uniqueFindings(findings);
+  if (failOn === "warn") return unique.length > 0;
+  return unique.some((item) => item.severity === "blocker");
+}
+
+function isDirectRun(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  return import.meta.url === pathToFileURL(path.resolve(entry)).href;
+}
+
+if (isDirectRun()) {
+  try {
+    process.exit(main());
+  } catch (error) {
+    if (error instanceof ReviewError) {
+      console.error(error.message);
+    } else if (error instanceof Error) {
+      console.error(error.stack ?? error.message);
+    } else {
+      console.error(String(error));
+    }
+    process.exit(2);
   }
-  process.exit(2);
 }

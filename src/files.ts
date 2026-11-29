@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 import { ReviewError } from "./errors.ts";
+import { directoryIgnored, pathIgnored } from "./ignore.ts";
 import type { Config, SourceFile } from "./types.ts";
 
 const SKIP_DIRECTORIES = new Set(["node_modules", ".git"]);
@@ -32,14 +33,16 @@ function walk(directory: string, files: SourceFile[], cwd: string, config: Confi
   for (const entry of entries) {
     if (entry.isSymbolicLink() || SKIP_DIRECTORIES.has(entry.name)) continue;
     const full = path.join(directory, entry.name);
-    if (entry.isDirectory()) walk(full, files, cwd, config);
-    else if (entry.isFile()) consider(full, files, cwd, config);
+    if (entry.isDirectory()) {
+      if (directoryIgnored(full, config)) continue;
+      walk(full, files, cwd, config);
+    } else if (entry.isFile()) consider(full, files, cwd, config);
   }
 }
 
 function consider(full: string, files: SourceFile[], cwd: string, config: Config): void {
   const absolute = path.resolve(full);
-  if (config.scan.ignore.has(absolute)) return;
+  if (pathIgnored(absolute, config)) return;
   const extension = path.extname(absolute).toLowerCase();
   if (!config.scan.extensions.has(extension)) return;
   files.push({
