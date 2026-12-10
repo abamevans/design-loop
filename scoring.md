@@ -2,6 +2,8 @@
 
 Score each question 0, 1, or 2. Do not use half points. The question text matches the headings in [checklist.md](checklist.md).
 
+The two-minute fast lane uses this same sheet. One line of evidence. The scores and the three outcomes stay the same. [checklist.md](checklist.md) says when that lane applies, and when the full gate is required.
+
 | Score | Meaning |
 |---|---|
 | 0 | No, or unknown. You cannot point at evidence. |
@@ -26,3 +28,7 @@ Score each question 0, 1, or 2. Do not use half points. The question text matche
 **Go.** Every question is a 2, or a 1 is written down and accepted by name. You still build the smallest test first. Go is not permission to skip the test.
 
 A high total does not upgrade a 0. One empty cell is a no until it is filled.
+
+Name the decider, the one person who owns the call. When a 1 is accepted, this is the name that accepts it. Naming the decider does not answer "Is the user real, or is it just you?" That question still needs a person who is not the builder.
+
+**Decider.**

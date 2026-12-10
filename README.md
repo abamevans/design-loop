@@ -8,7 +8,7 @@ Same six questions, two pitches. The chat widget has no verified user, no fit wi
 
 ## The four kits
 
-Decide, then build, then review, then ship. Each kit stops one kind of slop.
+Decide, then build, then review, then ship. Each kit stops one kind of slop. I run these kits as a loop: I set direction before this gate, and what I learn after shipping feeds back into the next pass.
 
 | Slop | Kit | What it stops |
 |---|---|---|
@@ -30,10 +30,16 @@ These six lines are the gate. The checklist, the score sheet, the worked example
 5. What is the smallest test?
 6. What would make us stop?
 
+## Fast lane
+
+I keep a two-minute fast lane for work that is small or easy to undo. It is still this gate: the same six questions, one line each, and the same three verdicts: go, test small, and no. Unknown still scores 0. I name the decider, the one person who owns the call. Naming the decider does not answer "Is the user real, or is it just you?" That question still needs a person who is not the builder.
+
+Small is one path inside the current job. Easy to undo means I could take it out the same day. A new job takes the full checklist. So does work that is hard to undo, even when the change is small: a migration, data I have to keep, accounts, or a promise I would have to walk back. The split is in [checklist.md](checklist.md).
+
 ## How to use it
 
-1. Fill in [checklist.md](checklist.md) with evidence, not hope.
-2. Score it with [scoring.md](scoring.md). The only outcomes are **go**, **test small**, and **no**.
+1. Use the two-minute fast lane in [checklist.md](checklist.md) when the work is small or easy to undo. Use the full checklist when it is a new job or hard to undo. Write the evidence you have.
+2. Score it with [scoring.md](scoring.md). The only outcomes are **go**, **test small**, and **no**. Name the decider, the one person who owns the call.
 3. Read [example.md](example.md) for a filled-in pass on [CampTourz](https://camptourz.com), a public map where campers look at real 360-degree campsite views before they book.
 4. If an agent is about to scaffold a project, point it at [AGENTS.md](AGENTS.md). In this repo, Cursor loads [.cursor/rules/should-we-build-this.mdc](.cursor/rules/should-we-build-this.mdc) on its own (`alwaysApply: true`). [rules/should-we-build-this.mdc](rules/should-we-build-this.mdc) is the same rule, for copying into another project. Put that copy in `.cursor/rules/` so Cursor applies it there too.
 

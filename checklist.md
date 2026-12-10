@@ -1,6 +1,14 @@
 # Checklist
 
-Answer in a sentence or two. If you cannot point at evidence, write "unknown" and treat that as a no for scoring.
+If you cannot point at evidence, write "unknown" and treat that as a no for scoring.
+
+## Fast lane
+
+The fast lane is still this gate. It takes two minutes when the work is small or easy to undo. Small is one path inside the current job. Easy to undo means you could take it out the same day.
+
+Use the full gate when the work is a new job, or hard to undo, even when the change is small. A migration, data you have to keep, accounts, or a promise you would have to walk back is hard to undo.
+
+Answer in one line on the fast lane, and in a sentence or two on the full gate. Same six questions. Same scores. The verdicts stay go, test small, and no. Unknown still scores 0.
 
 Use these headings word for word. The same six lines are the questions in [scoring.md](scoring.md), [example.md](example.md), and the Cursor rule.
 
@@ -35,3 +43,7 @@ Write the result that ends the work. A stop rule that can never be hit is not a 
 ## Outcome
 
 Copy the scores from [scoring.md](scoring.md) and write one line: go, test small, or no. Name the question that decided it, using the heading word for word.
+
+Name the decider, the one person who owns the call. When a 1 is accepted, this is the name that accepts it. Naming the decider does not answer "Is the user real, or is it just you?" That question still needs a person who is not the builder.
+
+**Decider.**

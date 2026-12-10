@@ -53,8 +53,14 @@ After five sittings, stop if people choose from the campground name and the writ
 
 **Test small.** The deciding question is "Is the user real, or is it just you?"
 
+**Decider.** Adam Evans. He owns this call. He is the builder, so this name does not answer "Is the user real, or is it just you?"
+
 It scored 0. One sitting with a camper can still answer it. Run that sitting. The test is the sitting, so build nothing for it.
 
 If those sittings show that people do look in 360 and still cannot tell filmed from unfilmed, the next build is one change to the map. That change is still a test, with the same stop rule. Build it with [designer-agent-rules](https://github.com/abamevans/designer-agent-rules). Review it with [design-review-checks](https://github.com/abamevans/design-review-checks). [definition-of-done](https://github.com/abamevans/definition-of-done) is for a launch. This pass is not one.
 
 Refused for this pass: accounts, a reservation flow, a coverage marketplace, a filming schedule, a second map.
+
+## Fast lane
+
+The work is a sitting, small and easy to undo, so it fits the two-minute fast lane. This file writes the full gate so the evidence is on the record. The score table is that lane at one line each, with the same verdict and the same decider.
