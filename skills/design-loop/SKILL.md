@@ -111,7 +111,7 @@ Look up the next step and run only that step.
 
 ## Following a step
 
-Open the skill and do what it says. If the file is missing, say that skill is not installed and stop. The install is `npx skills add abamevans/design-loop`, then a new session in that folder.
+Open the skill and do what it says. If the file is missing, say that skill is not installed and stop. The install is `npx skills add adamevansdesign/design-loop`, then a new session in that folder.
 
 - gate: [../../skills/gate/SKILL.md](../../skills/gate/SKILL.md)
 - directions: [../../skills/directions/SKILL.md](../../skills/directions/SKILL.md). That skill lists 6 to 8 directions and does not recommend one. The person chooses. Record only their choice, and their reason in their words if they give one.

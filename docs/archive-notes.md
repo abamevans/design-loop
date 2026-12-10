@@ -4,33 +4,33 @@ I have not changed those repos. When this repo is the place to install from, eac
 
 ## should-we-build-this
 
-The gate now lives in [Design Loop](https://github.com/abamevans/design-loop).
+The gate now lives in [Design Loop](https://github.com/adamevansdesign/design-loop).
 
 ```bash
-npx skills add abamevans/design-loop --skill gate
+npx skills add adamevansdesign/design-loop --skill gate
 ```
 
 ## designer-agent-rules
 
-Directions and build rules now live in [Design Loop](https://github.com/abamevans/design-loop).
+Directions and build rules now live in [Design Loop](https://github.com/adamevansdesign/design-loop).
 
 ```bash
-npx skills add abamevans/design-loop --skill directions
-npx skills add abamevans/design-loop --skill build-rules
+npx skills add adamevansdesign/design-loop --skill directions
+npx skills add adamevansdesign/design-loop --skill build-rules
 ```
 
 ## design-review-checks
 
-The review step now lives in [Design Loop](https://github.com/abamevans/design-loop). The checker command is still `npx design-review-checks`.
+The review step now lives in [Design Loop](https://github.com/adamevansdesign/design-loop). The checker command is still `npx design-review-checks`.
 
 ```bash
-npx skills add abamevans/design-loop --skill design-review
+npx skills add adamevansdesign/design-loop --skill design-review
 ```
 
 ## definition-of-done
 
-The launch packet now lives in [Design Loop](https://github.com/abamevans/design-loop).
+The launch packet now lives in [Design Loop](https://github.com/adamevansdesign/design-loop).
 
 ```bash
-npx skills add abamevans/design-loop --skill ship-it
+npx skills add adamevansdesign/design-loop --skill ship-it
 ```

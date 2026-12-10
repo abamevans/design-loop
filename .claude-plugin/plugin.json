@@ -6,8 +6,8 @@
     "name": "Adam Evans",
     "url": "https://adamevans.us"
   },
-  "homepage": "https://github.com/abamevans/design-loop",
-  "repository": "https://github.com/abamevans/design-loop",
+  "homepage": "https://github.com/adamevansdesign/design-loop",
+  "repository": "https://github.com/adamevansdesign/design-loop",
   "license": "MIT",
   "keywords": ["design", "decision", "review", "launch"],
   "skills": "./skills/"
