@@ -33,9 +33,9 @@ I read those values in `.css` files. I also read them in `.html`: a `<style>` bl
 
 Border radius is its own decision. `border-radius`, `rounded-*`, and a `--radius-*` token often share a number with the spacing scale. A padding of `12px` suggests `--space-3` when that token exists. The radius token stays on the radius scale.
 
-### Tailwind
+### Bracket utilities
 
-Brackets are raw values.
+I do not use Tailwind, and this checker does not ask you to. Brackets are raw values, including when they show up in that utility syntax.
 
 - `bg-[#fff]` and `text-[#111]` are color.
 - `p-[13px]` and `gap-[17px]` are spacing.
@@ -119,7 +119,7 @@ The figure at the top is that card beside a rewrite with tokens, a button, a lab
 
 ## Quick start
 
-Node 22 or newer.
+Node 20 or newer. The published package is compiled JavaScript, with a `design-review-checks` bin. In this repo, `npm test` compiles it and runs the tests. `npm run design-review` still runs the TypeScript source, which needs Node 22 or newer because Node will not strip types inside `node_modules`.
 
 ```bash
 npm install
@@ -134,14 +134,21 @@ npm run interaction
 
 `.github/workflows/design-review.yml` runs `npm test` and `npm run typecheck` on pull requests and on `main`.
 
-In a product repo, fail the job on the review:
+In a product repo, once this package is on npm, three lines fail the job:
 
 ```yaml
-- run: npm ci
-- run: npm run design-review -- --baseline
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+- run: npx design-review-checks --baseline --format github
 ```
 
-Drop `--baseline` when the codebase is already clean and every blocker should fail.
+`setup-node` without a version uses the runner's Node. GitHub's ubuntu-latest image readme for 8 Dec 2026 lists Node 24 as the default (the previous image defaulted to Node 22). The published package asks for Node 20 or newer, so either default can run the compiled bin. I have not executed this workflow on a GitHub-hosted runner. Drop `--baseline` when the codebase is already clean and every blocker should fail.
+
+`design-review-checks init` writes `design-review.config.yml`, `tokens.css`, and `guidelines.yml` if you do not have them yet. It leaves an existing file alone.
+
+`--format text` is the default. `--format github` adds Actions annotations. `--format json` prints one object, which `/design-review` can record.
+
+Publishing steps are in [docs/publish.md](../../docs/publish.md). I have not published the package. The name was still free on npm on 10 Dec 2026.
 
 ## Interaction module
 
@@ -193,7 +200,7 @@ These live in Design Loop now.
 ```
 design-review.config.yml                 tokens, rules, severities, prefixes
 src/                                     runner, baseline, report
-checks/design-system/                    tokens, Tailwind values, known components
+checks/design-system/                    tokens, bracket utilities, known components
 checks/accessibility/                    labels, alt, clickable divs, contrast
 checks/copy/                             lorem, placeholders, banned phrases, terminology
 test/                                    unit tests, including the sample card

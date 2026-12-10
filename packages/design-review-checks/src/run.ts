@@ -9,13 +9,22 @@ import { loadConfig } from "./config.ts";
 import { ReviewError } from "./errors.ts";
 import { collectFiles } from "./files.ts";
 import { loadGuidelines } from "./guidelines.ts";
-import { report, uniqueFindings } from "./report.ts";
+import { initProject } from "./init.ts";
+import { orderedFindings, report, uniqueFindings } from "./report.ts";
 import { loadTokens } from "./tokens.ts";
 import type { Finding, Severity, SourceFile } from "./types.ts";
 
-const USAGE = `Usage: npm run design-review [-- --config design-review.config.yml]
-       npm run design-review [-- --update-baseline [file]]
-       npm run design-review [-- --baseline [file]]`;
+const USAGE = `Usage: design-review-checks [init]
+       design-review-checks [--config design-review.config.yml]
+       design-review-checks [--update-baseline [file]]
+       design-review-checks [--baseline [file]]
+       design-review-checks [--format text|github|json]
+
+init writes design-review.config.yml, tokens.css, and guidelines.yml
+when they are missing. It does not overwrite a file you already have.
+
+--format text is the default. github adds Actions annotations.
+json prints one object on stdout.`;
 
 export interface Evaluation {
   files: SourceFile[];
@@ -96,23 +105,63 @@ export function evaluate(cwd: string, argv: string[]): Evaluation {
   };
 }
 
-function main(): number {
-  const argv = process.argv.slice(2);
+export function cli(argv: string[]): number {
   if (argv.includes("--help") || argv.includes("-h")) {
     console.log(USAGE);
     return 0;
   }
 
   const major = Number(process.versions.node.split(".")[0]);
-  if (!Number.isFinite(major) || major < 22) {
-    throw new ReviewError("design-review needs Node 22 or newer.");
+  if (!Number.isFinite(major) || major < 20) {
+    throw new ReviewError("design-review-checks needs Node 20 or newer.");
   }
 
+  if (argv[0] === "init") {
+    initProject(process.cwd());
+    return 0;
+  }
+
+  const formatFlag = readOption(argv, "--format");
+  if (
+    formatFlag.present &&
+    (formatFlag.value === null || !["text", "github", "json"].includes(formatFlag.value))
+  ) {
+    throw new ReviewError("Pass text, github, or json after --format.");
+  }
+  const format = formatFlag.value ?? "text";
+
   const evaluation = evaluate(process.cwd(), argv);
+  if (format === "json") {
+    const ordered = orderedFindings(evaluation.reported);
+    const blockers = ordered.filter((item) => item.severity === "blocker").length;
+    console.log(
+      JSON.stringify(
+        {
+          failed: evaluation.failed,
+          blockers,
+          warnings: ordered.length - blockers,
+          suppressed: evaluation.suppressed,
+          recorded: evaluation.recorded,
+          findings: ordered.map((item) => ({
+            file: item.file,
+            line: item.line,
+            severity: item.severity,
+            rule: item.rule,
+            message: item.message,
+          })),
+        },
+        null,
+        2,
+      ),
+    );
+    return evaluation.failed ? 1 : 0;
+  }
+
   const failed = report(evaluation.files, evaluation.reported, evaluation.failOn, {
     baseline: evaluation.baselineDisplay,
     suppressed: evaluation.suppressed,
     recorded: evaluation.recorded,
+    github: format === "github",
   });
   return failed ? 1 : 0;
 }
@@ -150,7 +199,7 @@ function isDirectRun(): boolean {
 
 if (isDirectRun()) {
   try {
-    process.exit(main());
+    process.exit(cli(process.argv.slice(2)));
   } catch (error) {
     if (error instanceof ReviewError) {
       console.error(error.message);

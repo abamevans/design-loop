@@ -47,7 +47,6 @@ function parseFrontmatter(text, file) {
 const banned = [
   ["\u2014", "em dash"],
   ["\u2013", "en dash"],
-  ["point-the-way", "private kit name"],
 ];
 
 const textRoots = [

@@ -7,6 +7,8 @@ export interface ReportOptions {
   suppressed?: number;
   /** True when this run wrote the baseline and must not fail. */
   recorded?: boolean;
+  /** Print GitHub Actions annotations even when GITHUB_ACTIONS is unset. */
+  github?: boolean;
 }
 
 export function uniqueFindings(findings: Finding[]): Finding[] {
@@ -21,13 +23,17 @@ export function uniqueFindings(findings: Finding[]): Finding[] {
   return unique;
 }
 
+export function orderedFindings(findings: Finding[]): Finding[] {
+  return uniqueFindings(findings).sort(byLocation);
+}
+
 export function report(
   files: SourceFile[],
   findings: Finding[],
   failOn: Severity,
   options: ReportOptions = {},
 ): boolean {
-  const ordered = uniqueFindings(findings).sort(byLocation);
+  const ordered = orderedFindings(findings);
   const blockers = ordered.filter((item) => item.severity === "blocker").length;
   const warnings = ordered.length - blockers;
   const comparing = Boolean(options.baseline) && !options.recorded;
@@ -93,7 +99,9 @@ export function report(
     }
   }
 
-  if (!options.recorded && process.env.GITHUB_ACTIONS === "true") {
+  const annotateNow =
+    options.github === true || (!options.recorded && process.env.GITHUB_ACTIONS === "true");
+  if (annotateNow) {
     for (const item of ordered) annotate(item);
   }
 

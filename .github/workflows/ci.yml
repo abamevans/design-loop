@@ -13,8 +13,12 @@ permissions:
 
 jobs:
   test:
-    name: design-review-checks
+    name: design-review-checks (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22", "24"]
     defaults:
       run:
         working-directory: packages/design-review-checks
@@ -25,7 +29,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: packages/design-review-checks/package-lock.json
 
@@ -37,6 +41,14 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      - name: Source tests
+        if: matrix.node != '20'
+        run: npm run test:source
+
+      - name: Packed bin
+        if: matrix.node == '22'
+        run: node scripts/smoke-pack.mjs
 
   skills:
     name: skills

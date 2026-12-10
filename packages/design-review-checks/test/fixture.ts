@@ -1,10 +1,27 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { TokenSet } from "../src/tokens.ts";
 import type { Config, SourceFile, TokenPrefixes } from "../src/types.ts";
 
-export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+function findPackageRoot(): string {
+  let dir = path.dirname(fileURLToPath(import.meta.url));
+  for (let i = 0; i < 6; i++) {
+    try {
+      const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")) as { name?: string };
+      if (pkg.name === "design-review-checks") return dir;
+    } catch {
+      // Keep walking until the package root, including from dist-test/.
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  throw new Error("design-review-checks package root not found");
+}
+
+export const repoRoot = findPackageRoot();
 
 export function source(filePath: string, text: string): SourceFile {
   return { path: filePath, text };
