@@ -25,4 +25,4 @@ Real, and not this release. Say why it can wait.
 |---|---|---|
 |  |  |  |
 
-Polish, a second visual treatment, and an extra chart are fast-follow unless the job depends on them. On a preview, roughness named in [scope-and-timeline.md](scope-and-timeline.md) can sit in this list. Do not hide a blocker here because the date is close, or because the stage is a preview. A blocker finding, accessibility of the paths in the in-list, and copy that states the wrong outcome stay in the blocker list.
+Polish, a second visual treatment, and an extra chart are fast-follow unless the job depends on them. On a prototype, roughness named in [scope-and-timeline.md](scope-and-timeline.md) can sit in this list. Do not hide a blocker here because the date is close, or because the stage is a prototype. A blocker finding, accessibility of the paths in the in-list, and copy that states the wrong outcome stay in the blocker list. A prototype does not promise production readiness.

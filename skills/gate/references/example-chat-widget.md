@@ -17,6 +17,7 @@ The other pitch on the same CampTourz scorecard as [example-camptourz.md](exampl
 | Is it a real, frequent, painful problem? | 0 | Unknown. No date, no person, no cost. |
 | Does it fit the product and strategy? | 0 | No. A trip chat is a different job. |
 | What is the smallest test? | 0 | No. The pitch is the whole widget. |
+| What is the minimum viable outcome? | 0 | Unknown. There is no result that would prove this is worth continuing. |
 | What would make us stop? | 0 | No. There is no result you could observe. |
 
 ## Outcome

@@ -1,6 +1,6 @@
 # Blocker or fast-follow
 
-Open issues for the CampTourz color and border pass. A blocker stays here until it is fixed. The border table in [definition-of-done.md](definition-of-done.md) passing does not clear a text pair. The stage is a general launch. These two text pairs are critical-path accessibility, so a preview would not move them either.
+Open issues for the CampTourz color and border pass. A blocker stays here until it is fixed. The border table in [definition-of-done.md](definition-of-done.md) passing does not clear a text pair. The stage is a release. These two text pairs are critical-path accessibility, so a prototype would not move them either.
 
 ## Blocker
 

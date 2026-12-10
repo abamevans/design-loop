@@ -10,7 +10,7 @@ Checked against the public stylesheets and the home page on 29 Nov 2026. Nothing
 
 /gate is the decision before a prototype. /build-rules is how the work gets built. design-review-checks is the score on the pull request. This packet is the launch gate: that score, plus the rows the score cannot see.
 
-The four kits run as a loop, not a straight line: direction is set before the gate, and what you learn after shipping feeds back in. This packet is a general launch, and it is not signed, so nothing here has fed the next pass.
+The four kits run as a loop, not a straight line: direction is set before the gate, and what you learn after shipping feeds back in. This packet is a release on the public site, and it is not signed, so nothing here has fed the next pass.
 
 The score for this release is [design-review-report.md](design-review-report.md). Color blockers are zero. Spacing and type are warnings, and they are listed. Stylesheet contrast is a hand measurement, because `accessibility/contrast` only reads an inline style.
 

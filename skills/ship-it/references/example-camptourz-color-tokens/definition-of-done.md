@@ -4,7 +4,7 @@ CampTourz color tokens and border contrast. Each line is the bar for this releas
 
 Automated checks are from design-review-checks (`npx design-review-checks`). One blocker there fails the pass. Warnings from that run are in [triage.md](triage.md). The contrast check does not read a stylesheet, so the border table below is a person's measurement.
 
-Stage: general launch, named in [scope-and-timeline.md](scope-and-timeline.md). Preview roughness is not in play. Every area below is the bar for this packet.
+Stage: release, named in [scope-and-timeline.md](scope-and-timeline.md). Prototype roughness is not in play. Every area below is the bar for this packet. This is the public site, so it is a release, not a prototype.
 
 ## Design fit and finish
 

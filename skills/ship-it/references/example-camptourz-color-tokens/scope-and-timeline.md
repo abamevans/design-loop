@@ -6,7 +6,7 @@ A camper on [camptourz.com](https://camptourz.com) can still tell an available s
 
 ## Stage
 
-General launch. Campers hit this pass on the public site. The roughness, promise, and first-fix lines do not apply, so they are not here.
+Release. Campers hit this pass on the public site. It is not a prototype, and it does not use the prototype lines. The roughness, promise, and first-fix lines do not apply, so they are not here.
 
 ## In this release
 

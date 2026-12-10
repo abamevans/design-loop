@@ -32,7 +32,11 @@ The public job is seeing the site before you book. This bet is that job, done in
 
 **What is the smallest test?**
 
-One path, one audience, one sitting, on the live explore map. One camper who is not the builder, with a real trip already on their mind. Ask them to choose a site they would book. Watch the order. Count three things: they use "Has 360°", or they otherwise stay with campgrounds the map marks as filmed; they open a site and drag the 360 before they choose; they can point at a listing that is not covered and say it is not a preview. Have Cinder Hill open as the filmed specimen: "91 of 106 in 360°." No new screen. No account. No coverage queue. Score 2. You could run it this week.
+One path, one audience, one sitting, on the live explore map. One camper who is not the builder, with a real trip already on their mind. Ask them to choose a site they would book. Watch the order. Count three things: they use "Has 360°", or they otherwise stay with campgrounds the map marks as filmed; they open a site and drag the 360 before they choose; they can point at a listing that is not covered and say it is not a preview. Have Cinder Hill open as the filmed specimen: "91 of 106 in 360°." No new screen. No account. No coverage queue. Score 2. You could run it this week. This is smaller than an MVP. The test answers whether a camper uses the map, the 360, and the handoff in that order. It is not a small product.
+
+**What is the minimum viable outcome?**
+
+In that sitting, the camper opens the 360 before choosing a site, and they can point at a listing that is not covered and say it is not a preview. Score 2. That is a result you could sit beside and see. It is the success counterpart of the stop rule, not a product to ship.
 
 **What would make us stop?**
 
@@ -46,7 +50,8 @@ After five sittings, stop if people choose from the campground name and the writ
 | Is the user real, or is it just you? | 0 | Unknown. The named person on the page is the co-founder. |
 | Is it a real, frequent, painful problem? | 1 | Shore, tent, and trailer sites share one campground, and a site number hides that. Frequency and cost are unknown. |
 | Does it fit the product and strategy? | 1 | Same job as the homepage. Reservations stay on Recreation.gov. Accepted in public by the builder. |
-| What is the smallest test? | 2 | One camper, one sitting, on the live map. Three counts. No new screen. |
+| What is the smallest test? | 2 | One camper, one sitting, on the live map. Three counts. No new screen. Smaller than an MVP. |
+| What is the minimum viable outcome? | 2 | The camper opens the 360 before choosing, and can say an unfilmed listing is not a preview. |
 | What would make us stop? | 2 | Five sittings with no 360 opened, or the coverage split does not change the choice, or the sitting needs an out-of-scope feature. |
 
 ## Outcome

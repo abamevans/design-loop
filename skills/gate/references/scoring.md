@@ -8,7 +8,7 @@ The two-minute fast lane uses this same sheet. One line of evidence. The scores 
 |---|---|
 | 0 | No, or unknown. You cannot point at evidence. |
 | 1 | Weak. Some evidence, or the evidence is only the builder. |
-| 2 | Yes. The first four need a named person, a time, and a fact. The smallest test needs one path you could run this week. The stop rule needs a result you could observe. |
+| 2 | Yes. The first four need a named person, a time, and a fact. The smallest test needs one path you could run this week. The minimum viable outcome and the stop rule each need a result you could observe. |
 
 | Question | Score | Evidence |
 |---|---|---|
@@ -17,13 +17,14 @@ The two-minute fast lane uses this same sheet. One line of evidence. The scores 
 | Is it a real, frequent, painful problem? |  |  |
 | Does it fit the product and strategy? |  |  |
 | What is the smallest test? |  |  |
+| What is the minimum viable outcome? |  |  |
 | What would make us stop? |  |  |
 
 ## Outcome
 
 **No.** Any of the first four questions is a 0, and a smaller test would not change that answer. Do not build.
 
-**Test small.** The problem might be real, but a question is still open. Build only the test named in the checklist. Nothing else. If that test is a sitting, the sitting is the whole build.
+**Test small.** The problem might be real, but a question is still open. Build only the test named in the checklist. Nothing else. If that test is a sitting, the sitting is the whole build. Test small is smaller than an MVP. It is the smallest test that answers the open question. The minimum viable outcome is the result of that test, not a product.
 
 **Go.** Every question is a 2, or a 1 is written down and accepted by name. You still build the smallest test first. Go is not permission to skip the test.
 

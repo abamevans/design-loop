@@ -113,4 +113,4 @@ Line 19 of `css/admin.css` is `gap: 16px` on `.admin-header`. Line 225 of `css/s
 
 One blocker fails the pass. The machine found none. The hand pass found two. The signature stays blank.
 
-This is one pass, on a general launch. The kits loop: what you learn after a signed ship feeds the next decision. This packet is not signed, so nothing here has fed that decision. A preview would not move these two text pairs either.
+This is one pass, on a release. The kits loop: what you learn after a signed ship feeds the next decision. This packet is not signed, so nothing here has fed that decision. A prototype would not move these two text pairs either.

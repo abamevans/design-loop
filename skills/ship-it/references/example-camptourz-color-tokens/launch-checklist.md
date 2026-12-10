@@ -6,11 +6,11 @@ CampTourz color tokens and border contrast. A box is checked only for something 
 
 - [x] The job is one sentence, and the in-list matches what is on the public site.
 - [x] Out of scope is written down, including the fast-follows.
-- [x] The stage is general launch, and it matches [scope-and-timeline.md](scope-and-timeline.md).
+- [x] The stage is release, and it matches [scope-and-timeline.md](scope-and-timeline.md).
 
-## Preview
+## Prototype
 
-This packet is a general launch, so the preview boxes are not on this list.
+This packet is a release, so the prototype boxes are not on this list.
 
 ## Checks
 

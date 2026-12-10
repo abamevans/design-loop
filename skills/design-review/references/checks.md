@@ -16,6 +16,8 @@ Color, spacing, and type come from the tokens file. A raw value fails.
 
 The checker also reads a `<style>` block and a `style` attribute in `.html`. It ignores a block inside a comment or a `<script>`.
 
+The tokens it checks are the ones `/build-rules` recorded. A component library path, a Figma component set, and the components on a website are not in that file. `/design-review` lists those as unchecked. I have not run a Figma read from this repo. Figma reading, when it happens, uses the Figma connector in the session that builds the tokens.
+
 ## Bracket utilities
 
 `bg-[#fff]`, `p-[13px]`, `text-[11px]`, and `rounded-[8px]` are raw values. `p-[var(--space-3)]` is a token. Named utilities such as `p-4` are left alone unless `designSystem.theme` lists them. I do not use Tailwind, and this skill does not ask you to add it. The bracket check exists so a raw value still fails when it is written in that syntax.
