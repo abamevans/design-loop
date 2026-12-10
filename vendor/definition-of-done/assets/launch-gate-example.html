@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Launch gate scorecard</title>
+  <link rel="stylesheet" href="launch-gate-example.css">
+</head>
+<body>
+  <article class="sheet">
+    <div class="body">
+      <header class="mast">
+        <p class="kicker">Launch gate</p>
+        <p class="meta">CampTourz packet, 29 Nov 2026</p>
+      </header>
+
+      <section class="scope">
+        <p class="label">Release scope</p>
+        <h1>camptourz.com color tokens<br>and 3:1 border contrast in dark and light</h1>
+      </section>
+
+      <div class="gates">
+        <div class="gate-head">
+          <p class="label">01 &nbsp; Machine gate</p>
+          <h2 id="machine-title">design-review-checks</h2>
+        </div>
+        <div class="gate-head side">
+          <p class="label">02 &nbsp; Human gate</p>
+          <h2 id="human-title">definition-of-done</h2>
+        </div>
+
+        <div class="gate-body">
+          <dl class="stats">
+            <div class="stat">
+              <dd>0</dd>
+              <dt>color blockers</dt>
+            </div>
+            <div class="stat">
+              <dd>595</dd>
+              <dt>legacy spacing/type warnings triaged</dt>
+            </div>
+          </dl>
+        </div>
+        <div class="gate-body side">
+          <div class="ledger">
+            <p class="pair-kicker">Border pairs verified</p>
+            <div class="pair-row">
+              <span class="ratio">≥ 3.32:1</span>
+              <span class="pair-note">Dark and light</span>
+              <span class="pill pill-pass">Pass</span>
+            </div>
+
+            <p class="turn">But two emerald text pairs were caught.</p>
+            <p class="pair-kicker">Open blockers</p>
+            <div class="pair-row">
+              <span class="ratio">2.80:1</span>
+              <span class="pair-note">White on emerald</span>
+              <span class="pill pill-block">Open blocker</span>
+            </div>
+            <div class="pair-row">
+              <span class="ratio">3.21:1</span>
+              <span class="pair-note">Group badge, light</span>
+              <span class="pill pill-block">Open blocker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-foot">
+          <p class="verdict verdict-pass">Pass</p>
+          <p class="verdict-note">No color blocker. Warnings stay listed.</p>
+        </div>
+        <div class="gate-foot side">
+          <p class="verdict verdict-held">Sign-off held</p>
+          <div class="signature">
+            <span class="signature-caption">Signature blank</span>
+            <span class="signature-line"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="takeaway">
+      <p>A green automated check is not the whole bar.<br>Two real contrast blockers held the sign-off.</p>
+    </footer>
+  </article>
+</body>
+</html>

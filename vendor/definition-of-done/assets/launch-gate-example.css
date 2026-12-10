@@ -1,0 +1,283 @@
+@import url("launch-gate-tokens.css");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-paper);
+}
+
+body {
+  font-family: Inter, "Noto Sans", sans-serif;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.sheet {
+  width: 1280px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-top: 8px solid var(--color-ink);
+}
+
+.body {
+  padding: var(--space-9) var(--space-9) var(--space-8);
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.kicker,
+.label,
+.verdict-note,
+.signature-caption,
+.pair-note {
+  margin: 0;
+  font-family: Inter, "Noto Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kicker,
+.label,
+.signature-caption {
+  font-size: var(--font-size-kicker);
+  color: var(--color-ink-soft);
+}
+
+.meta {
+  margin: 0;
+  font-family: Inter, "Noto Sans", sans-serif;
+  font-size: var(--font-size-kicker);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.scope {
+  margin-top: var(--space-7);
+}
+
+h1 {
+  margin: var(--space-3) 0 0;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: var(--font-size-scope);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.gates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  margin-top: var(--space-8);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-rule);
+}
+
+.gate-head,
+.gate-body,
+.gate-foot {
+  min-width: 0;
+  padding-right: var(--space-8);
+}
+
+.side {
+  padding-right: 0;
+  padding-left: var(--space-8);
+  border-left: 1px solid var(--color-rule);
+}
+
+.gate-body {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-6);
+}
+
+h2 {
+  margin: var(--space-2) 0 0;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: var(--font-size-title);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.stats {
+  margin: 0;
+}
+
+.stat + .stat {
+  margin-top: var(--space-6);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: var(--font-size-stat);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.stat dt {
+  margin: var(--space-3) 0 0;
+  font-family: Inter, "Noto Sans", sans-serif;
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+.ledger {
+  margin: 0;
+}
+
+.pair-kicker {
+  margin: 0;
+  font-family: Inter, "Noto Sans", sans-serif;
+  font-size: var(--font-size-kicker);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.turn {
+  margin: var(--space-6) 0 var(--space-4);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: var(--font-size-lead);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.pair-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ratio {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: var(--font-size-lead);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-align: right;
+  color: var(--color-ink);
+}
+
+.pair-note {
+  font-size: var(--font-size-kicker);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.pill {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  font-family: Inter, "Noto Sans", sans-serif;
+  font-size: var(--font-size-kicker);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill-pass {
+  background: var(--color-pass);
+  color: var(--color-on-pass);
+}
+
+.pill-block {
+  background: var(--color-blocker);
+  color: var(--color-on-blocker);
+}
+
+.gate-foot {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule);
+}
+
+.verdict {
+  margin: 0;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: var(--font-size-verdict);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.verdict-pass {
+  color: var(--color-pass);
+}
+
+.verdict-held {
+  color: var(--color-blocker);
+}
+
+.verdict-note {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-kicker);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+}
+
+.signature {
+  margin-top: var(--space-5);
+}
+
+.signature-line {
+  display: block;
+  width: 280px;
+  margin-top: var(--space-5);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.signature-caption {
+  display: block;
+}
+
+.takeaway {
+  background: var(--color-footer);
+  color: var(--color-on-footer);
+  padding: var(--space-8) var(--space-9);
+}
+
+.takeaway p {
+  margin: 0;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: var(--font-size-takeaway);
+  font-weight: 400;
+  line-height: 1.28;
+}
