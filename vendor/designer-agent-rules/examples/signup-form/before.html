@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harbor Notes: Before</title>
+  <style>
+    /* Intentionally uneven and generic. This is the "before" pass. */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      color: #eae6ff;
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 50%, #0ea5e9 100%);
+    }
+    .wrap {
+      display: flex;
+      width: 1100px;
+      margin: 48px auto;
+      gap: 22px;
+    }
+    .side {
+      width: 360px;
+      padding: 42px 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      backdrop-filter: blur(16px);
+    }
+    .side h2 {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+    }
+    .side p { font-size: 14px; line-height: 1.8; color: #c4b5fd; }
+    .card {
+      flex: 1;
+      background: #fff;
+      color: #1e1b4b;
+      border-radius: 28px;
+      padding: 28px 36px 22px;
+      box-shadow: 0 24px 80px rgba(76, 29, 149, 0.35);
+    }
+    h1 {
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      margin: 0 0 8px;
+    }
+    .sub { color: #a78bfa; font-size: 13px; margin-bottom: 22px; }
+    input {
+      width: 100%;
+      border: 1px solid #ddd6fe;
+      border-radius: 999px;
+      padding: 8px 16px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .row { margin-top: 4px; }
+    .submit {
+      margin-top: 8px;
+      background: linear-gradient(90deg, #7c3aed, #2563eb);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    footer {
+      width: 1100px;
+      margin: 0 auto 40px;
+      font-size: 11px;
+      color: #c4b5fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="side">
+      <h2>Why Harbor</h2>
+      <p>The future of notes is here. Simply capture your thoughts, easily stay organized, and quickly unlock your potential.</p>
+      <p>Trusted by thousands of teams worldwide. Something something secure.</p>
+    </aside>
+    <main class="card">
+      <h1>Join the future of notes</h1>
+      <p class="sub">Create your journey in seconds.</p>
+      <div class="row">
+        <input type="text" placeholder="Name" />
+      </div>
+      <div class="row">
+        <input type="email" placeholder="Email" />
+      </div>
+      <div class="row">
+        <input type="password" placeholder="Password" />
+      </div>
+      <div class="submit">Submit</div>
+    </main>
+  </div>
+  <footer>By continuing you agree to everything. Click here for details.</footer>
+</body>
+</html>

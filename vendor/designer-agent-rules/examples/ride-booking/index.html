@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halden ride confirmation, before and after</title>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3";
+      src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      background: #e7e1d8;
+      font-family: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      color: #1c1b19;
+    }
+
+    .stage {
+      width: 896px;
+      margin: 0 auto;
+      padding: 36px;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .col { width: 392px; }
+
+    .label {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+
+    .frame {
+      box-sizing: content-box;
+      width: 390px;
+      border: 1px solid #c9c2b6;
+      background: #ffffff;
+      line-height: 0;
+    }
+
+    iframe {
+      display: block;
+      width: 390px;
+      height: 980px;
+      border: 0;
+      background: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .stage {
+        width: auto;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 16px 32px;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .col { width: 100%; }
+      .frame,
+      iframe {
+        box-sizing: border-box;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="col">
+      <p class="label">Before: unguided AI output</p>
+      <div class="frame">
+        <iframe id="before" title="Before: unguided AI output" src="before.html" scrolling="no"></iframe>
+      </div>
+    </div>
+    <div class="col">
+      <p class="label">After: with designer-agent-rules</p>
+      <div class="frame">
+        <iframe id="after" title="After: with designer-agent-rules" src="after.html" scrolling="no"></iframe>
+      </div>
+    </div>
+  </div>
+  <script>
+    const frames = Array.from(document.querySelectorAll("iframe"));
+
+    function fit(frame) {
+      const screen = frame.contentDocument.querySelector(".screen");
+      frame.style.height = screen.offsetHeight + "px";
+    }
+
+    Promise.all(frames.map(function (frame) {
+      return new Promise(function (resolve) {
+        frame.addEventListener("load", function () {
+          frame.contentDocument.fonts.ready.then(function () {
+            const focus = frame.contentDocument.querySelector("[data-shot-focus]");
+            if (focus) focus.focus();
+            fit(frame);
+            resolve();
+          });
+        });
+      });
+    })).then(function () {
+      document.documentElement.dataset.ready = "true";
+    });
+  </script>
+</body>
+</html>

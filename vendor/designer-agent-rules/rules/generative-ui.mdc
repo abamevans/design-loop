@@ -1,0 +1,17 @@
+---
+description: Guardrails for designing and building interfaces that an AI generates at runtime.
+alwaysApply: false
+---
+
+# Generative UI
+
+Use these when the product itself generates interface for people, not just when an agent writes the prototype. The why lives in the README's "Use generative UI smartly" belief.
+
+## Rules
+
+1. **Context in, interface out.** Define which signals the system may use to decide what to show (the task, the moment, the device, an explicit request, and what has worked before) and which it may not. Do not use a signal the person did not consent to.
+2. **A fixed toolkit.** Generated screens are assembled only from approved components and design tokens. Never invent a new component or a new token at runtime. While you are prototyping, you may add a token to the shared set in `design-tokens.mdc` and say why. That is a design change you make on purpose, not something the generator invents mid-screen.
+3. **The person stays in control.** An explicit request wins. If someone asks for a table, they get a table. Taste only changes the choices inside that request. They can always undo, edit, or fall back to a standard view.
+4. **Score before shipping.** Every generated layout passes automated checks for tokens, accessibility, and copy. Those checks live in the companion repo [design-review-checks](https://github.com/abamevans/design-review-checks). A sample of the output is also scored against the rubric (`evals/rubric.md` from the kit root). A blocker means it does not ship.
+5. **Predictable by default.** The same situation should produce a similar layout, so people do not feel lost. Past wins are the prior: if a layout worked for this intent, prefer it. If it did not, try a different presentation from the same toolkit. Keep a small share of tries for exploring, so an early win does not lock in. When the system explores, it says so, stays inside the toolkit, and makes it easy to go back.
+6. **A control, not a lecture.** If the person is in the middle of a task, give them a compact interface they can use. Do not answer a doing-job with a long generated explanation. Test: they can take the next step without reading paragraphs first. A wrong format feels like a wrong answer.
