@@ -1,0 +1,18 @@
+/* Starter tokens from `design-review-checks init`. Reference these with var(--token). */
+
+:root {
+  --color-text: #1c1917;
+  --color-text-muted: #5c564e;
+  --color-surface: #ffffff;
+  --color-accent: #0f3d32;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --font-size-body: 16px;
+  --font-size-title: 24px;
+}

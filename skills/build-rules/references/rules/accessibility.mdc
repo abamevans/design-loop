@@ -1,0 +1,42 @@
+---
+description: Accessibility requirements for the first pass of a prototype, not a later cleanup.
+alwaysApply: true
+---
+
+# Accessibility
+
+If a person cannot use the prototype, it cannot teach you much. Build these in on the first pass.
+
+## Controls and structure
+
+- Use native elements: `button`, `a`, `input`, `label`, `select`, `textarea`. Do not put `onClick` on a `div` or `span` unless you also add keyboard support, a role, and a focus style. Even then, prefer a native control.
+- Links go somewhere. Buttons do something. Do not swap them for styling convenience.
+- Heading levels go in order. Do not skip from an `h1` to an `h4`.
+- Images that carry meaning have `alt` text. Decorative images have empty `alt`.
+- Use a landmark structure (`header`, `main`, `nav`, `footer`) on multi-section pages.
+
+## Forms
+
+- Every field has a visible label. Placeholders are hints, not labels.
+- Required fields are marked in text, not only by a red asterisk in a tooltip.
+- Errors are specific, appear next to the field, and are tied to it with `aria-describedby` or equivalent.
+- Do not clear a form on error. Keep what the person entered.
+
+## Perception and operation
+
+- Text and UI contrast meets WCAG 2.2 AA as a floor (4.5:1 for body text, 3:1 for large text and UI borders that define a control).
+- Do not use color as the only signal for error, success, or required.
+- Focus is always visible. Never set `outline: none` without a replacement ring.
+- Tab order follows the visual order. There are no keyboard traps.
+- Hit targets are at least 24px, and ideally 44px, in each dimension.
+- Honor `prefers-reduced-motion`. Motion, if you use it, is short and explains a change. It is not decoration.
+
+## Language and names
+
+- The page has a language attribute (`lang="en"` or the correct language).
+- Buttons and landmark names make sense out of context ("Search lists" is better than "Go").
+- If you use an icon-only button, it has an accessible name.
+
+## How to check, quickly
+
+Tab through the whole happy path. Resize to a narrow width. Turn on a reduced-motion preference if you added animation. If you cannot complete the task with a keyboard, it is not done.

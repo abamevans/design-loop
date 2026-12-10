@@ -1,0 +1,67 @@
+---
+description: Quality bar and checklist for judging and revising generated UI.
+alwaysApply: true
+---
+
+# UI quality bar
+
+A prototype is not done when it looks busy. It is done when a person can tell what it is, do the main job, and recover when something goes wrong.
+
+Score against this checklist. Use `evals/rubric.md` when you want a numeric pass. Fix anything that fails before adding new features.
+
+## Hierarchy
+
+- One clear primary action per view. If there are two, they are not both visually primary.
+- Type size, weight, and color encode importance. A heading looks like a heading. Helper text looks like helper text.
+- The eye lands on the job, not on decoration.
+- Groups of related content are obvious. Unrelated content is separated.
+
+## Spacing and layout
+
+- Spacing comes from the token scale. No one-off values (11px, 13px, 18px) unless there is a written reason.
+- Related items are closer than unrelated items.
+- Alignment is consistent. Text, icons, and controls share an edge or a grid.
+- The layout has a readable measure. Body lines are not full-bleed on a wide screen.
+- Padding inside components is even and intentional. Nothing feels crammed or lost in whitespace.
+
+## States
+
+Every important element and flow has the states it needs:
+
+- Default, hover, focus, active, disabled
+- Loading, empty, error, success
+
+Empty and error states explain what happened and what to do next. Disabled controls have a reason nearby. Loading does not last forever with no feedback.
+
+## Accessibility
+
+- Text and interactive contrast meets WCAG AA as a floor.
+- Focus is always visible and does not rely on color alone.
+- Controls are real buttons, links, and inputs, not clickable `div`s.
+- Form fields have visible labels. Errors are tied to the field.
+- Tab order matches the visual order. Hit targets are large enough to use.
+- Headings are in order. Meaning is not conveyed by color alone.
+- Honor `prefers-reduced-motion`.
+
+## Copy
+
+- Headlines say the thing. They are not vague or clever at the expense of clarity.
+- Buttons and links are verbs, and they name the outcome ("Create list", not "Submit" or "Click here").
+- Error and empty states are specific and civil. No blame, no jargon.
+- No lorem ipsum. No "simply", "just", or "easily". No filler lead-ins.
+
+## Responsiveness
+
+- The UI works at a narrow phone width (~375px) and a desktop width (~1280px) without horizontal scrolling or clipped controls.
+- Touch targets are usable on a phone. Hover-only actions have an equivalent.
+- Type remains readable. Spacing may tighten; it should not collapse into a pile.
+
+## Interaction honesty
+
+- What looks interactive is interactive. What is not interactive does not look like a button.
+- The main path runs. Sample data, if any, is consistent.
+- No dead controls, fake charts, or navigation items that go nowhere unless they are clearly marked as not built.
+
+## How to report a miss
+
+Write the miss as a fact: "The email field has a placeholder and no label." Then fix it. Do not say "the form feels a bit off" and keep generating.

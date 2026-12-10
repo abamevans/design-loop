@@ -1,0 +1,82 @@
+# One blocker fails the pass. Warnings are reported and do not fail it.
+# Set failOn to warn if a warning should fail the pass too.
+#
+# Record the current findings, then fail only on what is new:
+#   npm run design-review -- --update-baseline
+#   npm run design-review -- --baseline
+
+failOn: blocker
+
+scan:
+  roots:
+    - examples
+  extensions:
+    - .tsx
+    - .jsx
+    - .html
+    - .css
+  ignore:
+    - examples/tokens.css
+    # Directories and globs work too:
+    # - vendor
+    # - "**/dist/**"
+    # - "**/*.min.css"
+
+designSystem:
+  tokens: examples/tokens.css
+  # Prefixes separate scales that share a number. Radius is never spacing.
+  prefixes:
+    color: ["--color-"]
+    spacing: ["--space-", "--gap-"]
+    fontSize: ["--font-size-"]
+    radius: ["--radius-", "--radii-"]
+  # Named utilities are not checked until theme is set.
+  # A star covers named classes only. p-* allows p-4 and still rejects p-[13px].
+  # theme:
+  #   - bg-surface
+  #   - text-ink
+  #   - p-*
+  #   - px-*
+  #   - gap-*
+  #   - text-*
+  #   - rounded-*
+  rules:
+    - id: hardcoded-color
+      severity: blocker
+    - id: hardcoded-spacing
+      severity: blocker
+    - id: hardcoded-font-size
+      severity: blocker
+    - id: unknown-component
+      severity: warn
+      allow:
+        - Button
+        - Text
+        - Stack
+        - TextField
+        - Heading
+
+accessibility:
+  rules:
+    - id: missing-label
+      severity: blocker
+    - id: missing-alt
+      severity: blocker
+    - id: clickable-div
+      severity: blocker
+    - id: contrast
+      severity: warn
+      # WCAG 2 AA for body text.
+      minRatio: 4.5
+
+copy:
+  guidelines: examples/guidelines.yml
+  rules:
+    - id: lorem-ipsum
+      severity: blocker
+    - id: placeholder-text
+      severity: warn
+    - id: banned-phrase
+      severity: blocker
+    - id: terminology
+      severity: warn

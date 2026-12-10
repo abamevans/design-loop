@@ -1,0 +1,22 @@
+# Content guidelines. Phrases match case-insensitively, on word boundaries.
+
+lorem:
+  - lorem ipsum
+  - dolor sit amet
+
+placeholders:
+  - this is a placeholder
+  - todo
+  - tbd
+
+banned:
+  - click here
+  - unleash your potential
+
+terminology:
+  - avoid: log in
+    prefer: sign in
+  - avoid: e-mail
+    prefer: email address
+  - avoid: sign-up
+    prefer: sign up

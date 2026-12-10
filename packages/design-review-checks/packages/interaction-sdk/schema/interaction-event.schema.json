@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/interaction-event.schema.json",
+  "title": "InteractionEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["userId", "surface", "component", "signal", "timestamp", "consent"],
+  "properties": {
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "description": "Opaque id. Not an email, name, or phone number."
+    },
+    "surface": {
+      "enum": ["site", "chat"]
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "layout": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "density": {
+      "enum": ["compact", "comfortable", "spacious"]
+    },
+    "signal": {
+      "enum": ["visible", "dwell", "click", "edit", "undo", "dismiss", "thumb", "feedback"]
+    },
+    "dwellMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "thumb": {
+      "enum": ["up", "down"]
+    },
+    "feedback": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent": {
+      "const": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "signal": { "const": "dwell" } },
+        "required": ["signal"]
+      },
+      "then": { "required": ["dwellMs"] }
+    },
+    {
+      "if": {
+        "properties": { "signal": { "const": "thumb" } },
+        "required": ["signal"]
+      },
+      "then": { "required": ["thumb"] }
+    },
+    {
+      "if": {
+        "properties": { "signal": { "const": "feedback" } },
+        "required": ["signal"]
+      },
+      "then": { "required": ["feedback"] }
+    }
+  ]
+}

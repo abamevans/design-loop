@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "outDir": "dist-test",
+    "rootDir": ".",
+    "noUnusedLocals": false
+  },
+  "include": ["src/**/*.ts", "checks/**/*.ts", "test/**/*.ts"]
+}

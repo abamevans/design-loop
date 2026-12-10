@@ -1,0 +1,32 @@
+/* Tokens for the launch-gate scorecard. Rules use var(). Hex lives here. */
+
+:root {
+  --color-paper: #f4f0e6;
+  --color-ink: #1c1915;
+  --color-ink-soft: #3f382f;
+  --color-rule: #7d7569;
+  --color-pass: #12382c;
+  --color-on-pass: #f4f0e6;
+  --color-blocker: #5c1612;
+  --color-on-blocker: #f4f0e6;
+  --color-footer: #161310;
+  --color-on-footer: #f4f0e6;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  --font-size-kicker: 14px;
+  --font-size-body: 16px;
+  --font-size-lead: 18px;
+  --font-size-title: 22px;
+  --font-size-verdict: 32px;
+  --font-size-scope: 40px;
+  --font-size-stat: 56px;
+  --font-size-takeaway: 36px;
+}

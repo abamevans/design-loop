@@ -1,0 +1,75 @@
+# Tests for design-review-checks. The sample UI fails a review on purpose.
+# This workflow runs the test suite, which asserts those findings.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: design-review-checks (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22", "24"]
+    defaults:
+      run:
+        working-directory: packages/design-review-checks
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: packages/design-review-checks/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Source tests
+        if: matrix.node != '20'
+        run: npm run test:source
+
+      - name: Packed bin
+        if: matrix.node == '22'
+        run: node scripts/smoke-pack.mjs
+
+  skills:
+    name: skills
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Contract block
+        run: node scripts/sync-shared.mjs --check
+
+      - name: Cursor rules
+        run: node scripts/build-cursor-rules.mjs --check
+
+      - name: Lint skills
+        run: node scripts/lint-skills.mjs
+
+      - name: Token bridge fixture
+        run: node skills/build-rules/scripts/tokens-from-notes.mjs --check
