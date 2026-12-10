@@ -1,6 +1,6 @@
 # Publish design-review-checks
 
-I have not published this. The package is ready. The npm name `design-review-checks` was still free on 10 Dec 2026, and so was `design-loop`. Names can be taken between now and the publish. If the unscoped name is gone, publish `@abamevans/design-review-checks` instead and say so in the README.
+I have not published this. The package is ready. The npm name `design-review-checks` was still free on 10 Dec 2026, and so was `design-loop`. Names can be taken between now and the publish. If the unscoped name is gone, publish `@adamevansdesign/design-review-checks` instead and say so in the README.
 
 `packages/interaction-sdk` stays private. The npm name `interaction-sdk` belongs to someone else. Do not publish that package.
 
@@ -21,7 +21,7 @@ Check the name first with `npm view design-review-checks`. A 404 means it is sti
 
 ## Publish from GitHub with provenance
 
-`.github/workflows/publish.yml` runs when I push a tag named `design-review-checks-v*`, for example `design-review-checks-v0.1.0`. It uses npm's trusted publishing (`id-token: write` and `npm publish --provenance`).
+`.github/workflows/publish.yml` runs when I push a tag named `design-review-checks-v*`, for example `design-review-checks-v0.1.1`. It uses npm's trusted publishing (`id-token: write` and `npm publish --provenance`).
 
 Before the first tag:
 

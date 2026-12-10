@@ -7,16 +7,16 @@
 Run this in your project folder:
 
 ```bash
-npx skills add abamevans/design-loop
+npx skills add adamevansdesign/design-loop
 ```
 
-Or paste this to your agent: `Install design-loop for me by running: npx skills add abamevans/design-loop`
+Or paste this to your agent: `Install design-loop for me by running: npx skills add adamevansdesign/design-loop`
 
 Then start a new agent session in that folder and type `/design-loop`.
 
 Typing `/design-loop` before you install will not work. The skills are not in the project yet, so the command is not there. Install first, then open a new session.
 
-Claude Code plugin: `/plugin marketplace add abamevans/design-loop`, then `/plugin install design-loop@design-loop`. I validated it with `claude plugin validate .` and installed it successfully.
+Claude Code plugin: `/plugin marketplace add adamevansdesign/design-loop`, then `/plugin install design-loop@design-loop`. I validated it with `claude plugin validate .` and installed it successfully.
 
 Cursor rules and `AGENTS.md` are in `cursor/` if your setup does not read skills. More install detail is in [docs/install.md](docs/install.md).
 
@@ -53,7 +53,7 @@ You can still run a single command. The fastest decision:
 
 Two minutes, seven questions, one verdict. If the answer is no, you just saved a week. Test small is smaller than an MVP. It is the smallest test that answers the open question. The minimum viable outcome is the result you could observe that makes the idea worth continuing. It is not a product.
 
-Install one piece: `npx skills add abamevans/design-loop --skill gate`
+Install one piece: `npx skills add adamevansdesign/design-loop --skill gate`
 
 ## Designed to sit alongside the tools you already use
 

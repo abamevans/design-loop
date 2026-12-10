@@ -1,6 +1,6 @@
 {
   "name": "design-review-checks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks a pull request for raw colors, spacing, and type, missing labels, weak contrast, and filler copy.",
   "license": "MIT",
   "author": "Adam Evans",
@@ -14,7 +14,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abamevans/design-loop.git",
+    "url": "git+https://github.com/adamevansdesign/design-loop.git",
     "directory": "packages/design-review-checks"
   },
   "keywords": [
