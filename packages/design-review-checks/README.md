@@ -1,14 +1,14 @@
 # design-review-checks
 
-This repo is for stopping AI slop in a fast-paced world. AI generates UI faster than a person can review every line. Design-system drift, accessibility gaps, and generic filler copy slip into production unless automated checks fail the pull request the same way a broken test does.
+AI generates UI faster than a person can review every line. Design-system drift, accessibility gaps, and generic filler copy slip into production unless automated checks fail the pull request the same way a broken test does.
 
-Run [should-we-build-this](https://github.com/abamevans/should-we-build-this) before you build. Brief the agent with [designer-agent-rules](https://github.com/abamevans/designer-agent-rules). `design-review-checks` fails the pull request when the UI drifts. Sign [definition-of-done](https://github.com/abamevans/definition-of-done) when you ship.
+Run /gate before you build. Brief the agent with /build-rules. This package fails the pull request when the UI drifts. Sign off with /ship-it when you ship.
 
-The kits run as a loop, not a straight line: direction before the gate, and what I learn after shipping feeds back in.
+The steps run as a loop: direction before the gate, and what I learn after shipping feeds back in.
 
 ![Before and after. The generated signup card fails with 10 blockers and 4 warnings. The token-compliant card passes with 0 blockers and 0 warnings.](assets/review-before-after.png)
 
-[Use generative UI smartly](https://github.com/abamevans/designer-agent-rules#philosophy) means generated UI stays inside written supervision. A fixed toolkit is the design-system check. Accessibility and copy are part of the same pass. One blocker fails it.
+Generated UI stays inside written supervision. A fixed toolkit is the design-system check. Accessibility and copy are part of the same pass. One blocker fails it.
 
 ## The pass
 
@@ -182,9 +182,11 @@ npm run build -w interaction-sdk
 
 ## Related
 
-- [designer-agent-rules](https://github.com/abamevans/designer-agent-rules): how to brief an agent before it builds.
-- [should-we-build-this](https://github.com/abamevans/should-we-build-this): the gate before a prototype.
-- [definition-of-done](https://github.com/abamevans/definition-of-done): the bar you sign when you ship.
+These live in Design Loop now.
+
+- `/build-rules`: how to brief an agent before it builds.
+- `/gate`: the decision before a prototype.
+- `/ship-it`: the bar you sign when you ship. The command is `ship-it` because `/ship` is a Claude Code command.
 
 ## Folder overview
 
