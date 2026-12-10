@@ -22,7 +22,7 @@ These are common tells of generated UI. If you find yourself doing one, stop and
 - Do not leave lorem ipsum, gray placeholder boxes, or "Coming soon" in a path you are testing.
 - Do not add navigation items, settings pages, or account menus that go nowhere, unless they are clearly marked as not built.
 - Do not invent data-heavy widgets (charts, maps, activity feeds) that are not needed to answer the question.
-- Do not generate twelve variations when one testable version is missing.
+- Do not generate more variations of a direction you already picked when a testable version is still missing. Materially different directions belong before the pick.
 
 ## Interaction and structure
 

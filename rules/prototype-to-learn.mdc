@@ -23,10 +23,15 @@ You are building to learn, not to complete a product. Speed is cheap now. The co
 - Timebox polish. If a visual decision is not needed to learn, pick a default from the tokens and move on.
 - Keep the repo small: one way to run it, a short README with the question, the audience, and how to start.
 
+## When the prototype includes an AI feature
+
+- Prototype against the real model, not mocked responses. A scripted reply only plays back the cases you already imagined. If you cannot call the model from this prototype, say so and stop.
+- Watch for use cases you did not expect. Include them in what you report at the end of the pass.
+
 ## What "done" is not
 
 - A complete information architecture for a product that does not exist yet.
-- Six variations of the same screen with no test in between.
+- Variations of the same screen after you have picked a direction, with no test in between. Before the pick, explore materially different directions (see `prompts/explore-directions.md`). Building in code is linear, so the first direction you build is the one you over-invest in.
 - A component library with no flow.
 - A prototype that does not run.
 

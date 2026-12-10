@@ -9,6 +9,8 @@ It is useful in two situations:
 
 The rubric is generic on purpose. It is not a company's design system. If you use it on a real product, swap in that product's tokens, voice, and accessibility standard, and keep the scoring habit.
 
+`prompts/write-your-rubric.md` is how I turn my own critique notes into a personal rubric. I edit the draft before I use it. `rubric.md` stays the shared bar.
+
 ## How to use it
 
 1. Make sure the prototype runs. If it doesn't, stop. That is a fail.

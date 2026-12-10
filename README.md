@@ -4,12 +4,14 @@ A practical kit of rules, prompts, and evaluation sheets for product designers w
 
 In a fast-paced world, AI makes generating screens almost free. Speed turns into generic layouts, bloated dashboards, competing buttons, vague copy, and missing states unless taste is written down as rules.
 
-Stop that slop in four steps:
+Four kits stop that slop:
 
 - [should-we-build-this](https://github.com/abamevans/should-we-build-this): stop idea slop before prototyping
 - `designer-agent-rules` (this repo): stop interface slop while the agent builds
 - [design-review-checks](https://github.com/abamevans/design-review-checks): catch system, accessibility, and copy slop on every pull request
 - [definition-of-done](https://github.com/abamevans/definition-of-done): stop shipping slop with a signed launch bar
+
+They run as a loop, not a straight line: I set direction before the should-we-build-this gate, and what I learn after shipping feeds back in.
 
 ## A ride confirmation, before and after
 
@@ -52,7 +54,7 @@ If you only need help in a visual design tool, this is not that.
 |---|---|
 | `AGENTS.md` / `CLAUDE.md` | Project-level brief to drop in the root of a prototype |
 | `rules/` | Standing Cursor-style `.mdc` rules: building to learn, quality bar, tokens, accessibility, copy, anti-patterns, generative UI |
-| `prompts/` | Starting points for a single session: kickoff, critique, PRD to prototype, a short usability script |
+| `prompts/` | Starting points for a single session: explore directions, kickoff, critique, PRD to prototype, a short usability script, write your own rubric |
 | `evals/` | A simple rubric and a filled-in scoring sheet for judging generated UI |
 | `examples/ride-booking/` | A ride confirmation before and after: unguided output next to the same screen built with these rules |
 | `examples/signup-form/` | A tiny before/after you can open in a browser |
@@ -65,7 +67,7 @@ Keep this kit together. Put it in the project as `design-rules/` so `rules/`, `p
 
 Also copy `design-rules/rules/*.mdc` into `.cursor/rules/` so Cursor loads them. Those copies refer to each other by file name (`design-tokens.mdc`, `prototype-to-learn.mdc`). They still point at `evals/rubric.md` from the kit root, so do not copy the `.mdc` files alone and drop `evals/`.
 
-1. Open a new agent chat and paste `prompts/kickoff-prototype.md`. Fill in the blanks at the top.
+1. If the direction is still open, paste `prompts/explore-directions.md` and pick one. Then open a new agent chat and paste `prompts/kickoff-prototype.md`. Fill in the blanks at the top.
 2. When you have a screen, run `prompts/critique-a-screen.md`, or score it with `evals/rubric.md`.
 
 ### Claude Code
@@ -81,10 +83,11 @@ Treat `AGENTS.md` as the project brief. The files in `rules/` are the standing q
 ## How I use this on a real prototype
 
 1. Write the question I want to answer in one sentence, plus who it's for and what "done" means.
-2. Point the agent at `prompts/kickoff-prototype.md` and the rules. Ask for one happy path that actually runs.
-3. Use the thing. Click it. Tab through it. Resize it.
-4. Score it against the rubric. Anything below a 3, or a prototype that doesn't run, goes back with specific misses, not "make it nicer."
-5. Stop when I have learned what I came to learn. Don't let the agent keep decorating.
+2. If I have not picked a direction, I run `prompts/explore-directions.md` and I choose before anyone writes code.
+3. Point the agent at `prompts/kickoff-prototype.md` and the rules. Ask for one happy path that actually runs.
+4. Use the thing. Click it. Tab through it. Resize it.
+5. Score it against the rubric. Anything below a 3, or a prototype that doesn't run, goes back with specific misses, not "make it nicer."
+6. Stop when I have learned what I came to learn. Don't let the agent keep decorating.
 
 The evals are also useful when you are designing a product that *generates* UI. Before you can teach a model what good output looks like, you need a written bar and a way to score it. The rubric in `evals/` is a starting point for that conversation, using a made-up interface, not a production design system.
 
