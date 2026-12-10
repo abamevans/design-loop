@@ -1,0 +1,24 @@
+# One real run: CampTourz
+
+[CampTourz](https://camptourz.com) is a free map where campers look at real campsites in 360 before they book. Booking happens on Recreation.gov. I ran the loop on two pitches and, later, on a color pass. These are not one continuous build. The 360 pitch stopped at a sitting. The color pass is a launch packet on the public site, and it is not signed.
+
+## Decide
+
+Same six questions. The files are [the chat widget](../../skills/gate/references/example-chat-widget.md) and [the 360 preview](../../skills/gate/references/example-camptourz.md). The scorecard is [assets/decision-gate-example.png](../../assets/decision-gate-example.png).
+
+| Pitch | Scores | Verdict |
+|---|---|---|
+| AI Trip Concierge Chat Widget | 0 0 0 0 0 0 | no |
+| CampTourz 360-view campsite preview | 1 0 1 1 2 2 | test small |
+
+The 360 verdict is test small because "Is the user real, or is it just you?" is 0. The decider is Adam Evans. That name does not answer the question. The test is one sitting on the live map. Build nothing for it. [LOOP.md](LOOP.md) in this folder stops there.
+
+## Review and ship
+
+The color and border pass is a different job. The packet is [skills/ship-it/references/example-camptourz-color-tokens/](../../skills/ship-it/references/example-camptourz-color-tokens/README.md).
+
+- The machine check on the configured color blockers passed. 0 color blockers, 595 warnings. The warnings are spacing and type, listed as fast-follow.
+- Two text pairs on emerald are still under WCAG 2.2 AA. Dark-theme date ends are white on emerald at 2.80:1. The light-theme group badge is 3.21:1 at 9px. Both stay blockers.
+- The signature lines are blank.
+
+A green check is not the same as done.

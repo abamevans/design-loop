@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" role="img" aria-labelledby="title desc">
+  <title id="title">Design Loop</title>
+  <desc id="desc">Decide, then build, then review, then ship, then what you learn goes back to decide.</desc>
+  <style>
+    text { font-family: Inter, "Liberation Sans", sans-serif; }
+  </style>
+  <rect width="880" height="220" fill="#f6f4f0"/>
+  <g fill="#1c1917">
+    <rect x="36" y="36" width="150" height="72" rx="8"/>
+    <rect x="250" y="36" width="150" height="72" rx="8"/>
+    <rect x="464" y="36" width="150" height="72" rx="8"/>
+    <rect x="678" y="36" width="150" height="72" rx="8" fill="#0f3d32"/>
+  </g>
+  <g fill="#f6f4f0" font-size="18" font-weight="650" text-anchor="middle">
+    <text x="111" y="78">Decide</text>
+    <text x="325" y="78">Build</text>
+    <text x="539" y="78">Review</text>
+    <text x="753" y="78">Ship</text>
+  </g>
+  <g stroke="#1c1917" stroke-width="2" fill="none">
+    <path d="M186 72 H250"/>
+    <path d="M400 72 H464"/>
+    <path d="M614 72 H678"/>
+    <path d="M753 108 V156 H111 V108" />
+  </g>
+  <g fill="#1c1917">
+    <path d="M242 66 L250 72 L242 78"/>
+    <path d="M456 66 L464 72 L456 78"/>
+    <path d="M670 66 L678 72 L670 78"/>
+    <path d="M111 116 L103 108 L119 108"/>
+  </g>
+  <text x="432" y="188" fill="#5c564e" font-size="16" text-anchor="middle">what you learn</text>
+</svg>

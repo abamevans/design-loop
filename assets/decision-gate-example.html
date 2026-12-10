@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Two pitches. One gate.</title>
+  <style>
+    :root { --ink:#1c1917; --muted:#5c564e; --paper:#f6f4f0; --line:#e4dcd2; --no:#6e2430; --yes:#0f3d32; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, "Liberation Sans", sans-serif; }
+    body { width: 1100px; padding: 28px; }
+    h1 { font-size: 40px; line-height: 1.1; margin: 8px 0; }
+    .kicker { letter-spacing: 0.14em; font-size: 12px; font-weight: 650; }
+    .legend { float: right; font-size: 13px; }
+    .swatch { display: inline-block; width: 14px; height: 14px; margin: 0 4px 0 12px; vertical-align: -2px; }
+    .deck { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); margin-top: 18px; }
+    .head { color: #fff; padding: 18px 20px 14px; }
+    .head.no { background: var(--no); }
+    .head.yes { background: var(--yes); }
+    .verdict { font-size: 42px; font-weight: 700; letter-spacing: 0.02em; margin: 6px 0 0; }
+    .col { padding: 16px 20px 8px; border-top: 1px solid var(--line); }
+    .col + .col { border-left: 1px solid var(--line); }
+    .name { font-size: 26px; line-height: 1.15; margin: 4px 0 8px; }
+    .why { color: var(--muted); margin: 0 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td { padding: 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    .score { width: 28px; text-align: center; font-weight: 700; color: #fff; }
+    .s0 { background: var(--no); }
+    .s1 { background: #8a5a12; }
+    .s2 { background: var(--yes); }
+    .foot { grid-column: 1 / -1; padding: 12px 20px; border-top: 1px solid var(--line); font-size: 14px; }
+    .eyebrow { font-size: 12px; letter-spacing: 0.08em; font-weight: 650; margin: 0; }
+  </style>
+</head>
+<body>
+  <p class="kicker">SHOULD WE BUILD THIS</p>
+  <p class="legend"><span class="swatch s0"></span>0 No, or unknown <span class="swatch s1"></span>1 Weak <span class="swatch s2"></span>2 Yes</p>
+  <h1>Two pitches. One gate.</h1>
+  <p>Six questions, scored 0, 1, or 2. A no stops before a scaffold.</p>
+  <div class="deck">
+    <div class="head no"><p class="eyebrow">BLOCKED</p><p class="verdict">NO</p></div>
+    <div class="head yes"><p class="eyebrow">PASSED TO TEST SMALL</p><p class="verdict">TEST SMALL</p></div>
+    <div class="col">
+      <p class="eyebrow">CHAT WIDGET</p>
+      <p class="name">AI Trip Concierge Chat Widget</p>
+      <p class="why">No verified user, no fit with the product, and no stop rule.</p>
+      <table>
+        <tr><td>01 Should this exist?</td><td class="score s0">0</td></tr>
+        <tr><td>02 Is the user real, or is it just you?</td><td class="score s0">0</td></tr>
+        <tr><td>03 Is it a real, frequent, painful problem?</td><td class="score s0">0</td></tr>
+        <tr><td>04 Does it fit the product and strategy?</td><td class="score s0">0</td></tr>
+        <tr><td>05 What is the smallest test?</td><td class="score s0">0</td></tr>
+        <tr><td>06 What would make us stop?</td><td class="score s0">0</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <p class="eyebrow">PUBLIC CAMPTOURZ PASS</p>
+      <p class="name">CampTourz 360-view campsite preview</p>
+      <p class="why">Pain before booking, one live sitting, and a stop rule.</p>
+      <table>
+        <tr><td>01 Should this exist?</td><td class="score s1">1</td></tr>
+        <tr><td>02 Is the user real, or is it just you?</td><td class="score s0">0</td></tr>
+        <tr><td>03 Is it a real, frequent, painful problem?</td><td class="score s1">1</td></tr>
+        <tr><td>04 Does it fit the product and strategy?</td><td class="score s1">1</td></tr>
+        <tr><td>05 What is the smallest test?</td><td class="score s2">2</td></tr>
+        <tr><td>06 What would make us stop?</td><td class="score s2">2</td></tr>
+      </table>
+    </div>
+    <p class="foot">If a smaller test cannot change the 0, the verdict is no. If a sitting can fill it, the verdict is test small, and the sitting is the whole build. Booking happens on Recreation.gov.</p>
+  </div>
+</body>
+</html>
