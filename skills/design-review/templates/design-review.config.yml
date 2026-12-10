@@ -1,0 +1,60 @@
+# Starter config. Point scan.roots at the UI you are reviewing.
+# The checker fails on a blocker. Warnings are printed and do not fail the run.
+
+failOn: blocker
+
+scan:
+  roots:
+    - .
+  extensions:
+    - .tsx
+    - .jsx
+    - .html
+    - .css
+
+designSystem:
+  tokens: tokens.css
+  prefixes:
+    color: ["--color-"]
+    spacing: ["--space-", "--gap-"]
+    fontSize: ["--font-size-", "--text-"]
+    radius: ["--radius-", "--radii-"]
+  rules:
+    - id: hardcoded-color
+      severity: blocker
+    - id: hardcoded-spacing
+      severity: blocker
+    - id: hardcoded-font-size
+      severity: blocker
+    - id: unknown-component
+      severity: warn
+      allow:
+        - Button
+        - Text
+        - Stack
+        - TextField
+        - Heading
+
+accessibility:
+  rules:
+    - id: missing-label
+      severity: blocker
+    - id: missing-alt
+      severity: blocker
+    - id: clickable-div
+      severity: blocker
+    - id: contrast
+      severity: warn
+      minRatio: 4.5
+
+copy:
+  guidelines: guidelines.yml
+  rules:
+    - id: lorem-ipsum
+      severity: blocker
+    - id: placeholder-text
+      severity: warn
+    - id: banned-phrase
+      severity: blocker
+    - id: terminology
+      severity: warn

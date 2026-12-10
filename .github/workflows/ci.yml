@@ -37,3 +37,27 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+  skills:
+    name: skills
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Contract block
+        run: node scripts/sync-shared.mjs --check
+
+      - name: Cursor rules
+        run: node scripts/build-cursor-rules.mjs --check
+
+      - name: Lint skills
+        run: node scripts/lint-skills.mjs
+
+      - name: Token bridge fixture
+        run: node skills/build-rules/scripts/tokens-from-notes.mjs --check

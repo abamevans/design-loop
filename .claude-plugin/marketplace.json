@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "design-loop",
+  "metadata": {
+    "description": "Decide, build, review, ship. A loop around the design tools you already use."
+  },
+  "owner": {
+    "name": "Adam Evans",
+    "url": "https://adamevans.us"
+  },
+  "plugins": [
+    {
+      "name": "design-loop",
+      "source": "./",
+      "description": "Five commands that wrap whatever you build with: gate, directions, build-rules, design-review, ship-it.",
+      "version": "0.1.0",
+      "category": "design",
+      "homepage": "https://github.com/abamevans/design-loop",
+      "tags": ["design", "decision", "review", "launch", "accessibility"]
+    }
+  ]
+}
