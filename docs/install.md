@@ -1,6 +1,6 @@
 # Install
 
-I'm Adam. The skills in `skills/` are the source. Three ways in. The full guide for the loop is the README, once that pull request lands. This page is the install detail.
+I'm Adam. The skills in `skills/` are the source. Three ways in. The full guide for the loop is the README. This page is the install detail.
 
 ## skills
 
@@ -14,13 +14,17 @@ npx skills add abamevans/design-loop --skill gate -a claude-code -g -y
 npx skills add abamevans/design-loop --list
 ```
 
-One skill at a time if you want. The folder that gets copied is `skills/<name>/`. A skill does not reach outside itself, which is why each one carries its own references.
+One skill at a time if you want. The folder that gets copied is `skills/<name>/`. A skill does not reach outside itself, which is why each one carries its own references. The walk is the exception: `/design-loop` follows the other five skills, so the full install is the one that can walk the loop. A single skill still runs on its own.
 
 If you would rather paste one line to an agent:
 
 `Install design-loop for me by running: npx skills add abamevans/design-loop`
 
 The command names are `/design-loop`, `/gate`, `/directions`, `/build-rules`, `/design-review`, and `/ship-it`. I checked the Claude Code command list on 10 Dec 2026. `/review` is an alias of `/code-review`, and `/ship` opens a pull request. Those two skills use the fallback names so a direct install does not collide. A plugin install is also namespaced as `/design-loop:design-review` and `/design-loop:ship-it`.
+
+`/design-loop` with no argument walks the whole loop. If `LOOP.md` is missing it runs init, then it asks `Ready for gate?` and waits. On yes it follows the gate skill, then it asks before the next step. It stops if the verdict is no. Between build rules and design review it waits until you say the build is ready. It prepares the launch packet only when you explicitly ask, and it never fills `Signed by`. After that packet it offers `learn`, then a new gate.
+
+`init`, `status`, `learn`, and `next` are the arguments. `next` runs one step and stops. The other commands still run on their own. Typing `/design-loop` before this install will not work. Install in the project folder, then start a new agent session there.
 
 ## Claude Code plugin
 
@@ -29,7 +33,7 @@ The command names are `/design-loop`, `/gate`, `/directions`, `/build-rules`, `/
 /plugin install design-loop@design-loop
 ```
 
-The marketplace entry is `.claude-plugin/marketplace.json`. The plugin name matches the manifest name. `source` is `./`, a path from the repo root. I have not run `claude plugin validate` on this machine. The `claude` CLI is not installed here. That check is still yours before you publish the marketplace entry.
+The marketplace entry is `.claude-plugin/marketplace.json`. The plugin name matches the manifest name. `source` is `./`, a path from the repo root. I validated it with `claude plugin validate .` and installed it successfully.
 
 ## Cursor and everything else
 

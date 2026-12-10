@@ -2,6 +2,8 @@
 
 [CampTourz](https://camptourz.com) is a free map where campers look at real campsites in 360 before they book. Booking happens on Recreation.gov. I ran the loop on two pitches and, later, on a color pass. These are not one continuous build. The 360 pitch stopped at a sitting. The color pass is a launch packet on the public site, and it is not signed.
 
+A new project starts with `/design-loop`. That walk asks before each step, stops when the verdict is no, and waits between the brief and the review until you say the build is ready. It prepares a launch packet only when you explicitly ask, and it leaves `Signed by` blank. This folder is the record of a run. The 360 pitch is test small, the test is a sitting, and the learned line says to build nothing. Direction is still `not started`. On a walk, the next question would be `Ready for directions?`, and the answer here is no.
+
 ## Decide
 
 Same six questions. The files are [the chat widget](../../skills/gate/references/example-chat-widget.md) and [the 360 preview](../../skills/gate/references/example-camptourz.md). The scorecard is [assets/decision-gate-example.png](../../assets/decision-gate-example.png).

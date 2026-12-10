@@ -2,13 +2,31 @@
 
 **The decisions AI can't make for you.**
 
+## Install (one time)
+
+Run this in your project folder:
+
 ```bash
 npx skills add abamevans/design-loop
 ```
 
+Or paste this to your agent: `Install design-loop for me by running: npx skills add abamevans/design-loop`
+
+Then start a new agent session in that folder and type `/design-loop`.
+
+Typing `/design-loop` before you install will not work. The skills are not in the project yet, so the command is not there. Install first, then open a new session.
+
+Claude Code plugin: `/plugin marketplace add abamevans/design-loop`, then `/plugin install design-loop@design-loop`. I validated it with `claude plugin validate .` and installed it successfully.
+
+Cursor rules and `AGENTS.md` are in `cursor/` if your setup does not read skills. More install detail is in [docs/install.md](docs/install.md).
+
+## How it works
+
+`/design-loop` walks you through every step. It asks before each one and waits for a yes. You can still run any single step directly: `/gate`, `/directions`, `/build-rules`, `/design-review`, or `/ship-it`.
+
 Use whatever design tools you love. This makes sure you're building the right thing, and that it's really done.
 
-I'm Adam, a product designer. I build with AI agents a lot now. The tools for making a screen look good are great and getting better. What I kept missing were the parts around them: deciding whether to build the thing at all, and knowing when it is actually done. So I wrote those down as five commands.
+I'm Adam, a product designer. I build with AI agents a lot now. The tools for making a screen look good are great and getting better. What I kept missing were the parts around them: deciding whether to build the thing at all, and knowing when it is actually done. So I wrote those down as five commands, and `/design-loop` walks them in order.
 
 ![Decide, build, review, ship, and what you learn goes back to decide.](assets/loop-map.svg)
 
@@ -21,13 +39,13 @@ I'm Adam, a product designer. I build with AI agents a lot now. The tools for ma
 | Review | `/design-review` | Checks the result against your tokens, accessibility, and copy rules. Runs the same on a pull request. | `design-loop/REVIEW.md` |
 | Ship | `/ship-it` | Blockers versus fast-follows, a last checklist, and a signature line only a person can fill. | `design-loop/ship/` |
 
-Everything runs through one file, `LOOP.md`, at the root of your project. Each command reads what the one before it wrote. `/ship-it` never fills in the signature. An agent is not supposed to run that command on its own.
+Everything runs through one file, `LOOP.md`, at the root of your project. Each command reads what the one before it wrote and writes only its own section. `/design-loop` finds the next step and asks before it runs. Between build rules and design review, you build (or the agent builds from the brief) and the walk waits until you say the build is ready for review. If the gate says no, the walk stops. `/ship-it` never fills in the signature. The walk prepares the launch packet only when you explicitly ask. An agent is not supposed to run that command on its own.
 
 `/design-review` and `/ship-it` use those names because `/review` and `/ship` are Claude Code commands. I checked that list on 10 Dec 2026.
 
-## Start with one command
+## One step, if that is all you want
 
-You do not need the whole thing. The fastest way in:
+You can still run a single command. The fastest decision:
 
 ```text
 /gate "a chat widget that recommends campsites"
@@ -36,12 +54,6 @@ You do not need the whole thing. The fastest way in:
 Two minutes, six questions, one verdict. If the answer is no, you just saved a week.
 
 Install one piece: `npx skills add abamevans/design-loop --skill gate`
-
-Or paste this to an agent: `Install design-loop for me by running: npx skills add abamevans/design-loop`
-
-Claude Code plugin: `/plugin marketplace add abamevans/design-loop`, then `/plugin install design-loop@design-loop`. I have not run `claude plugin validate` here. The CLI is not installed on the machine that built this. The files are `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`.
-
-Cursor rules and `AGENTS.md` are in `cursor/` if your setup does not read skills. More install detail is in [docs/install.md](docs/install.md).
 
 ## Designed to sit alongside the tools you already use
 
