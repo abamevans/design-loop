@@ -1,0 +1,22 @@
+:root {
+  --color-ink: #1c1917;
+  --space-md: 16px;
+  --radius-card: 8px;
+  --font-sans: "Source Sans 3", sans-serif;
+  --font-size-body: 1rem;
+}
+
+body {
+  background: #f6f4f0;
+  font-family: "Source Sans 3", sans-serif;
+  margin: 24px;
+  color: rgb(28, 25, 23);
+}
+
+.missing { color: var(--color-not-defined); }
+
+.grad { background: linear-gradient(#000, #fff); }
+
+@media (max-width: 600px) {
+  body { padding: 8px; }
+}

@@ -73,3 +73,6 @@ jobs:
 
       - name: Token bridge fixture
         run: node skills/build-rules/scripts/tokens-from-notes.mjs --check
+
+      - name: URL token fixture
+        run: node skills/build-rules/scripts/tokens-from-url.mjs --check

@@ -4,7 +4,7 @@ Use this before any code, while the direction is still open. Replace the bracket
 
 ---
 
-I have a question and a person, and I have not picked a direction. Give me 6 to 8 materially different directions. Then pick one.
+I have a question and a person, and I have not picked a direction. Give me 6 to 8 materially different directions. Do not pick one for me.
 
 A direction is a different way to do the job: different information, a different sequence, a different control, or a different moment in the task. For a packing list, a shared checklist, a pile of items anyone can claim, and a conversation that leaves a list behind are three directions. The same checklist in three type scales is one direction. If two ideas would become the same flow once the styling is gone, merge them and tell me.
 
@@ -27,16 +27,10 @@ Building in code is linear. Once I start, I over-invest in the first direction, 
 1. Name it in a few words.
 2. Say what the person does, in two sentences at most.
 3. Say what this direction refuses to do.
-4. Name the risk: what would make this the wrong pick.
+4. Name the risk: what would make this the wrong choice.
 
-Do not mock screens. Do not write code. Do not blend the set into one compromise.
+Do not mock screens. Do not write code. Do not blend the set into one compromise. Do not recommend one. Do not rank them.
 
-## End with a pick
+## Then stop
 
-Give me the directions first. Then close with:
-
-- The one direction you would build
-- The reason, tied to the question and this person
-- What I could learn that would change the pick
-
-Then stop. I will confirm or override the pick before any code.
+Give me the directions and stop. I will choose by number, by name, or by describing my own. Record only my choice, and my reason in my words if I give one.

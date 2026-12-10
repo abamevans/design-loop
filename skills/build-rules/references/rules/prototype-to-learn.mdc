@@ -31,7 +31,7 @@ You are building to learn, not to complete a product. Speed is cheap now. The co
 ## What "done" is not
 
 - A complete information architecture for a product that does not exist yet.
-- Variations of the same screen after you have picked a direction, with no test in between. Before the pick, explore materially different directions (see `prompts/explore-directions.md`). Building in code is linear, so the first direction you build is the one you over-invest in.
+- Variations of the same screen after the person has chosen a direction, with no test in between. Before they choose, explore materially different directions (see `prompts/explore-directions.md`). Do not recommend one. Building in code is linear, so the first direction you build is the one you over-invest in.
 - A component library with no flow.
 - A prototype that does not run.
 

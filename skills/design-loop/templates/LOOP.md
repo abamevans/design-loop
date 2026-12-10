@@ -9,17 +9,20 @@ Verdict:
 Decider:
 Scores:
 Smallest test:
+Minimum viable outcome:
 Stop rule:
 Detail: design-loop/DECISION.md
 
 ## 2. Direction   (written by /directions)
 
 Chosen:
+Reason:
 Detail: design-loop/DIRECTION.md
 
 ## 3. Build       (written by /build-rules)
 
 Question this build answers:
+Design system:
 Tokens:
 Built with:
 Context files found:

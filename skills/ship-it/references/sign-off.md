@@ -6,9 +6,9 @@ Done means a named person tried the job and will stand behind the checklist. A c
 
 - Name:
 - Date:
-- Stage: preview or general launch
+- Stage: prototype or release
 - Job, in one sentence:
-- Preview only, delete on a general launch: the promise users see, and the date the first visible fix ships.
+- Prototype only, delete on a release: what a person can try, the line that this does not promise production readiness, and the date the first visible fix ships.
 
 ## What I tried
 

@@ -1,5 +1,5 @@
 ---
-description: "Lay out 6 to 8 materially different ways to do a job, then pick one, before any code. Use after the gate says go or test small and the direction is still open."
+description: "Lay out 6 to 8 materially different ways to do a job, then ask the person to choose one, before any code. Use after the gate says go or test small and the direction is still open. Do not recommend a direction."
 alwaysApply: false
 ---
 
@@ -18,8 +18,8 @@ A direction is a different way to do the job: different information, a different
 1. Read `LOOP.md` and `design-loop/DECISION.md`.
 2. If the verdict is no, stop and say so. Ask before you continue.
 3. If the verdict is missing, say so and ask whether to run `/gate` first.
-4. Restate the smallest test and the stop rule in your own first lines. Refuse a direction that cannot answer that test or that ignores the stop rule.
-5. If the person says the direction is already settled, do not invent six alternatives. Ask them for the chosen direction in one line, write that as the pick, and point them at `/build-rules`.
+4. Restate the smallest test, the minimum viable outcome, and the stop rule in your first lines. Refuse a direction that cannot answer that test, cannot show that outcome, or that ignores the stop rule.
+5. If the person says the direction is already settled, do not invent six alternatives. Ask them for the chosen direction in one line, and for their reason if they have one. Write only what they said. Point them at `/build-rules`.
 
 ## What you produce
 
@@ -28,27 +28,22 @@ Give 6 to 8 materially different directions, unless the direction is already set
 1. Name it in a few words.
 2. Say what the person does, in two sentences at most.
 3. Say what this direction refuses to do.
-4. Name the risk: what would make this the wrong pick.
+4. Name the risk: what would make this the wrong choice.
 
-Do not mock screens. Do not write code. Do not blend the set into one compromise.
+Do not mock screens. Do not write code. Do not blend the set into one compromise. Do not recommend a direction. Do not close with a pick, a favorite, or a ranking.
 
-Then close with one pick:
+Then stop and ask the person to choose. They can answer with a number, a name, or a direction of their own that was not on the list. If they describe their own, that is the choice. Do not argue them back onto the list.
 
-- The one direction you would build
-- The reason, tied to the question, the person, the smallest test, and the stop rule
-- What you could learn that would change the pick
-
-Stop there. The person confirms or overrides the pick before any code.
-
-Oil UI and Emil Kowalski's `prototype` skill are designed to sit alongside this step when someone wants a visual comparison. I have not run them from this repo. If one of them is installed and the person asks, you may hand off for a side-by-side, then come back and record the pick here. The record is still this file.
+A visual comparison tool is designed to sit alongside this step when the person wants a side-by-side. I have not run one from this repo. If one is installed and the person asks, you may hand off for that comparison, then come back and record their choice here. The record is still this file. The hand-off is not a recommendation.
 
 ## What you write
 
-Write `design-loop/DIRECTION.md` with the question, who it is for, what you already believe, the directions, and the pick.
+Wait until the person has chosen. Then write `design-loop/DIRECTION.md` with the question, who it is for, what you already believe, the directions, and the person's choice. If they gave a reason, write it in their words under `Reason`. If they did not, leave that line blank. Do not invent a reason.
 
 Update only the `## 2. Direction` section of `LOOP.md`:
 
-- Chosen: the pick, in one line
+- Chosen: the person's choice, in one line
+- Reason: their words, or blank
 - Detail: `design-loop/DIRECTION.md`
 
 Set `Updated:` to today and `/directions`.

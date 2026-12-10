@@ -1,5 +1,5 @@
 ---
-description: "Check what was built against your tokens, accessibility rules, and copy guidelines, whichever tool or person made it. Use after building or on a pull request. Runs design-review-checks and records findings, including output from other reviewers."
+description: "Check what was built against the design system tokens, accessibility rules, and copy guidelines, whichever tool or person made it. Use after building or on a pull request. Runs design-review-checks, records findings, and lists what it could not check, including components."
 alwaysApply: false
 ---
 
@@ -18,7 +18,7 @@ Check the result against the tokens, the accessibility rules, and the copy guide
 1. Read `LOOP.md` and `design-loop/BUILD.md`.
 2. If the build section is missing, say so and ask whether to continue. The tokens path and the scope live there.
 3. If the verdict is no, stop and ask.
-4. Use the tokens path from `BUILD.md`. If `design-review.config.yml` is missing, copy [templates/design-review.config.yml](../../skills/design-review/templates/design-review.config.yml) and set `scan.roots` and `designSystem.tokens` to this project. Do not scan `node_modules` or the tokens file.
+4. Use the tokens path and the design system source from `BUILD.md` and from `## 3. Build` in `LOOP.md`. If `design-review.config.yml` is missing, copy [templates/design-review.config.yml](../../skills/design-review/templates/design-review.config.yml) and set `scan.roots` and `designSystem.tokens` to this project. Point `designSystem.tokens` at the tokens file the build step wrote or named. Do not scan `node_modules` or the tokens file.
 
 ## Run the checker
 
@@ -44,7 +44,7 @@ Write `design-loop/REVIEW.md`:
 - The design-review-checks counts
 - The findings, one block each: file, line, severity, rule, fix
 - `## Other reviewers`, including "none" when there are none
-- What the checker did not cover, in one short list (stylesheet contrast, whether it looks good, whether the job is the right job)
+- What the checker did not cover, in one short list. Always include stylesheet contrast, whether it looks good, and whether the job is the right job. Also name the design system pieces the token check could not see. A component library path, a Figma component set, and the components on a website are in that list when the build step recorded them. Say so even when the source was only a tokens file and there were no components to check.
 
 Update only `## 4. Review` in `LOOP.md`:
 

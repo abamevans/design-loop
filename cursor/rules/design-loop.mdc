@@ -1,5 +1,5 @@
 ---
-description: "Walk a project through the design loop from the start. Use when a project starts, when someone types /design-loop, or when they ask to run the loop. With no argument, init if LOOP.md is missing, then ask Ready for the next step and on yes follow that step's own skill, pausing for a yes between steps. Wait until the build is ready before design review. Stop if the gate says no. Prepare the launch packet only when the person explicitly asks, and never fill Signed by. Arguments: init, status, learn, next."
+description: "Walk a project through the design loop from the start. Use when a project starts, when someone types /design-loop, or when they ask to run the loop. With no argument, init if LOOP.md is missing, then ask Ready for the next step and on yes follow that step's own skill, pausing for a yes between steps. Directions lists options and the person chooses. Wait until the build is ready before design review. Stop if the gate says no. Prepare the launch packet only when the person explicitly asks, and never fill Signed by. Arguments: init, status, learn, next."
 alwaysApply: false
 ---
 
@@ -115,7 +115,7 @@ Look up the next step and run only that step.
 Open the skill and do what it says. If the file is missing, say that skill is not installed and stop. The install is `npx skills add abamevans/design-loop`, then a new session in that folder.
 
 - gate: [../../skills/gate/SKILL.md](../../skills/gate/SKILL.md)
-- directions: [../../skills/directions/SKILL.md](../../skills/directions/SKILL.md)
+- directions: [../../skills/directions/SKILL.md](../../skills/directions/SKILL.md). That skill lists 6 to 8 directions and does not recommend one. The person chooses. Record only their choice, and their reason in their words if they give one.
 - build-rules: [../../skills/build-rules/SKILL.md](../../skills/build-rules/SKILL.md)
 - design-review: [../../skills/design-review/SKILL.md](../../skills/design-review/SKILL.md)
 - ship-it, and only after an explicit ask: [../../skills/ship-it/SKILL.md](../../skills/ship-it/SKILL.md)

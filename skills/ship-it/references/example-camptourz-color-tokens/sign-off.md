@@ -6,7 +6,7 @@ Done means a named person tried the job and will stand behind the checklist. Thi
 
 - Name: CampTourz color tokens and border contrast
 - Date: checked 29 Nov 2026, against the public site
-- Stage: general launch
+- Stage: release
 - Job, in one sentence: a camper can still read availability and open a 360 after the color and border pass, in dark and light, at a phone width and a desktop width.
 
 ## What I tried

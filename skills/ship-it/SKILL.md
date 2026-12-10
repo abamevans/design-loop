@@ -1,7 +1,7 @@
 ---
 name: ship-it
-description: Prepare the launch packet and the human sign-off. Scope, blockers versus fast-follows, a last checklist, and a signature line only a person can fill. Use when you are about to call something shipped. The agent must not run this on its own.
-argument-hint: "[preview | general]"
+description: Prepare the launch packet and the human sign-off. Scope, blockers versus fast-follows, a last checklist, and a signature line only a person can fill. The stage is prototype or release. A missing argument means prototype, which does not promise production readiness. Use when you are about to call something shipped. The agent must not run this on its own.
+argument-hint: "[prototype | release]"
 disable-model-invocation: true
 allowed-tools: Read Write
 metadata:
@@ -27,7 +27,8 @@ A filled packet, with the signature still blank, is [references/example-camptour
 1. Read `LOOP.md` and every detail file it points at, including `design-loop/REVIEW.md`.
 2. If the review section is missing, say so and ask whether to continue.
 3. If the verdict is no, stop. A no does not ship.
-4. The argument is `preview` or `general`. If it is missing, ask. A preview may be rough only where the scope file names it. It is never rough on a blocker finding, on critical-path accessibility, or on copy that states the wrong outcome. A preview names the promise people see, and the date of the first visible fix. Ask for that date if you do not have it.
+4. The argument is `prototype` or `release`. If it is missing, write prototype. Do not ask. A prototype tests the job. Say in plain words what a person can try, and that it does not promise production readiness. A prototype may be rough only where the scope file names it. It is never rough on a blocker finding, on critical-path accessibility, or on copy that states the wrong outcome. A prototype names what people are looking at, and the date of the first visible fix. Ask for that date if you do not have it. A release is the product for the people it is for. Every area in the definition of done is the bar.
+5. Copy the smallest test, the minimum viable outcome, and the stop rule from `LOOP.md` into the scope file. Use their words. If a line is blank, say so. Do not invent it.
 
 ## Triage
 
@@ -36,7 +37,7 @@ Every finding in `design-loop/REVIEW.md` lands in `design-loop/ship/triage.md`.
 - A design-review-checks blocker is a blocker. One blocker fails the pass. Do not move it to fast-follow to clear the list.
 - A pasted finding from another reviewer stays in the list for the signer to place. Do not invent a severity map for a tool you did not run.
 - Polish, a second visual treatment, and an extra chart are fast-follow unless the job depends on them.
-- On a preview, roughness named in the scope can sit as a fast-follow. A blocker cannot.
+- On a prototype, roughness named in the scope can sit as a fast-follow. A blocker cannot. A prototype still does not promise production readiness.
 
 Copy the review counts into the launch checklist. Copy the decider's name from the gate into the sign-off as the person who owned the decision. That is not the signature.
 
@@ -63,7 +64,7 @@ On `sign-off.md`, you may draft the release name, the stage, the job sentence, a
 
 Update only `## 5. Ship`:
 
-- Stage: preview or general
+- Stage: prototype or release. A missing argument is prototype.
 - Status: `blocked` while a blocker is open or the signature is empty
 - Blockers: the count, and the short name of each
 - Signed by: leave it blank

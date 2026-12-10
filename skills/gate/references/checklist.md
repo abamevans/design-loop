@@ -8,9 +8,9 @@ The fast lane is still this gate. It takes two minutes when the work is small or
 
 Use the full gate when the work is a new job, or hard to undo, even when the change is small. A migration, data you have to keep, accounts, or a promise you would have to walk back is hard to undo.
 
-Answer in one line on the fast lane, and in a sentence or two on the full gate. Same six questions. Same scores. The verdicts stay go, test small, and no. Unknown still scores 0.
+Answer in one line on the fast lane, and in a sentence or two on the full gate. Same seven questions. Same scores. The verdicts stay go, test small, and no. Unknown still scores 0.
 
-Use these headings word for word. The same six lines are the questions in [scoring.md](scoring.md), [example-camptourz.md](example-camptourz.md), and the Cursor rule.
+Use these headings word for word. The same seven lines are the questions in [scoring.md](scoring.md), [example-camptourz.md](example-camptourz.md), and the Cursor rule.
 
 ## Should this exist?
 
@@ -34,7 +34,15 @@ If there is no product yet, say what this would commit you to. If there is a pro
 
 ## What is the smallest test?
 
-One path, one audience, one sitting. What would you watch a person do? What would you count? If a sitting on something that already exists would answer the question, that sitting is the test. The test should be smaller than a prototype of the whole idea.
+One path, one audience, one sitting. What would you watch a person do? What would you count? If a sitting on something that already exists would answer the question, that sitting is the test.
+
+Test small is smaller than an MVP. It is the smallest test that answers the open question. It is not a small version of the product.
+
+Ask the next heading in the same turn.
+
+## What is the minimum viable outcome?
+
+The observable result that proves the idea is worth continuing. It is the success counterpart of the stop rule. Name what you could sit beside and see. A product, a feature list, or "people like it" is not an outcome. If you cannot name the result, write "unknown" and score 0.
 
 ## What would make us stop?
 

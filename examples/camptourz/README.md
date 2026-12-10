@@ -6,12 +6,12 @@ A new project starts with `/design-loop`. That walk asks before each step, stops
 
 ## Decide
 
-Same six questions. The files are [the chat widget](../../skills/gate/references/example-chat-widget.md) and [the 360 preview](../../skills/gate/references/example-camptourz.md). The scorecard is [assets/decision-gate-example.png](../../assets/decision-gate-example.png).
+Same seven questions. The files are [the chat widget](../../skills/gate/references/example-chat-widget.md) and [the 360 preview](../../skills/gate/references/example-camptourz.md). The scorecard is [assets/decision-gate-example.png](../../assets/decision-gate-example.png). Test small is smaller than an MVP. It is the smallest test that answers the open question. The minimum viable outcome is the result that would make the idea worth continuing.
 
 | Pitch | Scores | Verdict |
 |---|---|---|
-| AI Trip Concierge Chat Widget | 0 0 0 0 0 0 | no |
-| CampTourz 360-view campsite preview | 1 0 1 1 2 2 | test small |
+| AI Trip Concierge Chat Widget | 0 0 0 0 0 0 0 | no |
+| CampTourz 360-view campsite preview | 1 0 1 1 2 2 2 | test small |
 
 The 360 verdict is test small because "Is the user real, or is it just you?" is 0. The decider is Adam Evans. That name does not answer the question. The test is one sitting on the live map. Build nothing for it. [LOOP.md](LOOP.md) in this folder stops there.
 

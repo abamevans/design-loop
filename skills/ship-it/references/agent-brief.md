@@ -1,6 +1,6 @@
 # Agent brief: do not call it done early
 
-Before you say a pass is finished, fill [definition-of-done.md](definition-of-done.md) and [launch-checklist.md](launch-checklist.md) for the scope in [scope-and-timeline.md](scope-and-timeline.md). Name the stage there: preview or general launch. A preview may be rough only in the ways that file names. It is never rough on a blocker finding, on critical-path accessibility, or on copy that states the wrong outcome. A preview states the promise and the date of the first visible fix.
+Before you say a pass is finished, fill [definition-of-done.md](definition-of-done.md) and [launch-checklist.md](launch-checklist.md) for the scope in [scope-and-timeline.md](scope-and-timeline.md). Name the stage there: prototype or release. If nobody named a stage, write prototype. A prototype tests the job and does not promise production readiness. It may be rough only in the ways that file names. It is never rough on a blocker finding, on critical-path accessibility, or on copy that states the wrong outcome. A prototype states what people are looking at, and the date of the first visible fix. Copy the smallest test, the minimum viable outcome, and the stop rule from `LOOP.md` in their words.
 
 Run design-review-checks (`npx design-review-checks`) on the UI you touched. If a blocker finding remains, the work is not done. Put it in [triage.md](triage.md). Do not move a blocker to fast-follow to clear the list.
 

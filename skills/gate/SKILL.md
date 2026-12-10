@@ -1,6 +1,6 @@
 ---
 name: gate
-description: Run a two-minute go, test small, or no decision before building a feature or prototype. Use when someone proposes a new feature, when an agent is about to scaffold a project, or when asked whether something is worth building. Names the decider and writes the verdict.
+description: Run a two-minute go, test small, or no decision before building a feature or prototype. Use when someone proposes a new feature, when an agent is about to scaffold a project, or when asked whether something is worth building. Names the decider, the smallest test, the minimum viable outcome, and the stop rule.
 argument-hint: "[feature idea in one line]"
 allowed-tools: Read Write
 metadata:
@@ -27,13 +27,14 @@ Unknown still scores 0. Do not use half points.
 
 1. Read `LOOP.md`. If the current verdict is no, say so and ask before you open a new pitch.
 2. Take the idea as one line. If you were not given one, ask for it.
-3. Ask the six questions one at a time. For each, write the evidence you were given. If there is no evidence, write "unknown" and score 0.
-4. The six questions:
+3. Ask the first four questions one at a time. Ask the smallest test and the minimum viable outcome in the same turn. Then ask the stop rule. For each, write the evidence you were given. If there is no evidence, write "unknown" and score 0.
+4. The seven questions:
    - Should this exist? Name the workaround. If the workaround is "nothing, people do not do this", say so.
    - Is the user real, or is it just you? Name a person who is not the builder. What did they do, say, or pay?
    - Is it a real, frequent, painful problem? A date, how often, and what it cost.
    - Does it fit the product and strategy? A good idea that pulls the product off its job is a no.
-   - What is the smallest test? One path, one audience, one sitting. A sitting on something that already exists counts. The test is smaller than a prototype of the whole idea.
+   - What is the smallest test? One path, one audience, one sitting. A sitting on something that already exists counts. Test small is smaller than an MVP. It is the smallest test that answers the open question, not a small product.
+   - What is the minimum viable outcome? The observable result that proves the idea is worth continuing. It is the success counterpart of the stop rule. It is a result you could see, not a product. Unknown scores 0.
    - What would make us stop? A result you could observe. A stop rule that can never be hit is not a rule.
 5. Score each question 0, 1, or 2 using [references/scoring.md](references/scoring.md).
 6. Pick the outcome.
@@ -45,14 +46,15 @@ Unknown still scores 0. Do not use half points.
 
 ## What you write
 
-Write `design-loop/DECISION.md` with the six headings, the evidence, the score table, the outcome, the deciding question, the decider, the smallest test, and the stop rule. On a no, list what you refused to build.
+Write `design-loop/DECISION.md` with the seven headings, the evidence, the score table, the outcome, the deciding question, the decider, the smallest test, the minimum viable outcome, and the stop rule. On a no, list what you refused to build.
 
 Update only the `## 1. Decide` section of `LOOP.md`:
 
 - Verdict
 - Decider
-- Scores, six numbers in question order
+- Scores, seven numbers in question order
 - Smallest test
+- Minimum viable outcome
 - Stop rule
 - Detail: `design-loop/DECISION.md`
 
