@@ -2,6 +2,8 @@
 
 A filled-in pass on a public product. The questions are the headings in [checklist.md](checklist.md). The scores use [scoring.md](scoring.md).
 
+Read this as one pass on a product that was already live. The test was a watch on the existing map, so this run built no new screen. Do not copy that onto a product that does not exist yet. For a new product, test small is a thin version of that product unless the person picks a study. If they say they are the first tester, score the user question as a 1 they can accept. Record the accepted risk and move on. Do not keep asking for someone else.
+
 **Product.** [CampTourz](https://camptourz.com) is a map-based guide where campers look at a real campsite before they book. The homepage heading is "See your campsite before you book it." The site says every campsite is shot on site: not a stock photo, not a rendering. The map, the site details, and the availability sit next to the 360-degree view. Reservation is a handoff: the page says Tourz helps you find the site and see it, and that reservations are completed on Recreation.gov. A note from the co-founder, Adam Evans, says the images are being shared for camping season.
 
 **Bet.** Map-first coverage discovery, then the interactive 360, then the booking handoff. One job, in that order.
@@ -60,7 +62,7 @@ After five sittings, stop if people choose from the campground name and the writ
 
 **Decider.** Adam Evans. He owns this call. He is the builder, so this name does not answer "Is the user real, or is it just you?"
 
-It scored 0. One sitting with a camper can still answer it. Run that sitting. The test is the sitting, so build nothing for it.
+It scored 0. One watch with a camper can still answer it. On this pass the test is that watch, so build nothing for it. That is because the map was already live. It is not the instruction for a new product.
 
 If those sittings show that people do look in 360 and still cannot tell filmed from unfilmed, the next build is one change to the map. That change is still a test, with the same stop rule. Build it with /build-rules. Review it with /design-review. /ship-it is for a launch. This pass is not one.
 

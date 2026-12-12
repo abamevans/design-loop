@@ -37,6 +37,6 @@ These are common tells of generated UI. If you find yourself doing one, stop and
 ## Briefing and process
 
 - Do not accept "make it pop", "make it premium", or "make it modern" as a requirement. Ask for a concrete criterion, or apply the quality bar.
-- Do not start a full design-system package for a one-sitting prototype.
+- Do not start a full design-system package for a first thin prototype.
 - Do not overwrite the designer's tokens or typography to match a generic model aesthetic.
 - Do not keep adding polish after the question has been answered, unless the designer asks you to.
