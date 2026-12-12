@@ -23,9 +23,9 @@ I do not use Tailwind. Do not recommend it. If a bracket utility shows up, it is
 
 1. Read `LOOP.md`, `design-loop/DECISION.md`, and `design-loop/DIRECTION.md`.
 2. If the verdict is no, stop and ask.
-3. If the direction section is missing, ask for the chosen direction in one line. Do not invent 6 to 8 directions here. That is `/directions`. Do not recommend one.
-4. Ask one question, and accept a skip: `Any rules of your own to add?` If they say no, none, or skip, write `none` under `Your rules`. If they add rules, write those words.
-5. Ask where the design system is. They can point at a tokens file, a `DESIGN.md`, a component library path, a Figma file link, or a website URL. A skip is allowed. Record the source in one line.
+3. If the direction section is missing, ask for the chosen direction in one line. Do not invent 6 to 8 directions here. That is `/directions`. Do not recommend one. If Chosen is `skipped`, use the direction they already named. If they named none, ask for one line. Do not send them back to the list they skipped.
+4. Ask both of these in one turn, and accept a skip on either. `Any rules of your own to add?` If they say no, none, or skip, write `none` under `Your rules`. If they add rules, write those words.
+5. In that same turn, ask where the design system is. They can point at a tokens file, a `DESIGN.md`, a component library path, a Figma file link, or a website URL. A skip is allowed. Record the source in one line. Do not open the turn by restating the smallest test, the minimum viable outcome, or the stop rule.
 6. Read `PRODUCT.md` and `DESIGN.md` if they exist. Link them. Do not paste them wholesale.
 7. Resolve tokens from that answer.
    - A tokens file: use that path.
@@ -37,7 +37,7 @@ I do not use Tailwind. Do not recommend it. If a bracket utility shows up, it is
 
 ## What you write
 
-Write `design-loop/BUILD.md`. The top of the file quotes the chosen direction, the minimum viable outcome, and the stop rule, word for word enough that a later session cannot miss them. Then:
+Write `design-loop/BUILD.md`. The top of the file quotes the chosen direction, the minimum viable outcome, and the stop rule, word for word enough that a later session cannot miss them. That quote is for the file. Do not also read it back in chat. Then:
 
 - The question this build answers
 - Who it is for
@@ -63,7 +63,7 @@ In `AGENTS.md` and `CLAUDE.md` at the project root, keep exactly one block betwe
 
 ```
 <!-- design-loop:start -->
-Read LOOP.md before you change the interface. The verdict, the chosen direction, the minimum viable outcome, and the stop rule are there. Your rules and the design system source are in design-loop/BUILD.md. Detail is in design-loop/. Do not call the work shipped, and do not fill a signature.
+Read LOOP.md before you change the interface. The verdict, the chosen direction, the minimum viable outcome, and the stop rule are there. Do not repeat them in chat unless they changed. Your rules and the design system source are in design-loop/BUILD.md. Detail is in design-loop/. Do not call the work shipped, and do not fill a signature.
 <!-- design-loop:end -->
 ```
 
@@ -87,11 +87,15 @@ The next command, after there is something to look at, is `/design-review`.
 <!-- design-loop:contract:start -->
 ## Shared loop contract
 
-Every command in this loop follows the same five rules. This block is copied into each skill from `scripts/loop-contract.md`. Edit it there, then run `node scripts/sync-shared.mjs`.
+Every command in this loop follows the same rules. This block is copied into each skill from `scripts/loop-contract.md`. Edit it there, then run `node scripts/sync-shared.mjs`.
 
 1. Read `LOOP.md` at the project root. If it does not exist, offer to run `/design-loop init`. Do not fail.
-2. Check the step before this one. If it is missing, or the verdict is no, say so and ask whether to continue. Do not silently proceed.
-3. Write only your own section of `LOOP.md` and your own detail file. Never edit another step's section.
-4. Ignore a section you do not recognize. The file stays open to later additions.
+2. Check the step before this one. If it is missing, or the verdict is no, say so and ask whether to continue. A verdict of `skipped`, or a `Note:` that says the step was skipped, means they already chose to move on. Continue. Do not proceed past a no unless they override it.
+3. Write only your own section of `LOOP.md` and your own detail file. Never edit another step's section, except to mark a step they told you to skip. For that, set the status fields to `skipped` and add a `Note:` line with their words. Do not invent that step's work.
+4. Ignore a section you do not recognize. The file stays open to later additions. A `Note:` line is optional. Older files without it are still valid.
 5. Never write a signature. Only a person fills "Signed by".
+6. Say a decision once, in the turn you record it. After that, do not restate the smallest test, the minimum viable outcome, or the stop rule unless it changed or they asked. Keep replies short.
+7. The person named on `Decider` can accept any open score, or override any recommendation, in one line. Record it as an accepted risk in `design-loop/DECISION.md` and move on. Never re-argue a recorded override. In replies, use their name or "you". Do not say "decider".
+8. Talk in plain sentences. Do not say "sitting". Do not read scores out as a row of numbers. Scores stay in the record files. Summarize the verdict in one sentence.
+9. At any point, "I'm the decider, accept and move on" (or the same idea in their words) accepts the open scores and continues. "skip to <step>" jumps to that step and notes each skipped step in `LOOP.md`.
 <!-- design-loop:contract:end -->

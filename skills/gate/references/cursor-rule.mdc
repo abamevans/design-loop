@@ -1,5 +1,5 @@
 ---
-description: Run a go, test small, or no gate before writing a prototype. Small or easy-to-undo work uses the two-minute fast lane.
+description: Run a go, test small, or no gate before writing a prototype. Ask the open questions in one batch. The person who owns the call can accept an open score in one line.
 alwaysApply: true
 ---
 
@@ -7,32 +7,36 @@ alwaysApply: true
 
 Do this before code. Building is cheap. A prototype of the wrong thing is still waste.
 
-Read `checklist.md` and `scoring.md` in this kit. Answer the questions below word for word. If a cell has no evidence, score it 0 and write "unknown".
+Read `checklist.md` and `scoring.md` in this kit. Score the questions below in the file. If a cell has no evidence and you cannot fairly infer it, score it 0 and write "unknown". They can accept that in one line.
+
+Talk in plain sentences. Do not say "sitting" or "decider". Do not read scores out as a row of numbers. Say a recorded decision once.
 
 ## Fast lane
 
-The fast lane is still this gate. It takes two minutes when the work is small or easy to undo. Small is one path inside the current job. Easy to undo means you could take it out the same day. Answer the seven questions in one line each. Same scores. The verdicts stay go, test small, and no. Name the decider.
+The fast lane is still this gate. It takes a few minutes when the work is small or easy to undo. Small is one path inside the current job. Easy to undo means you could take it out the same day. One line of evidence in the file. Same scores. The verdicts stay go, test small, and no.
 
 Use the full gate when the work is a new job, or hard to undo, even when the change is small. A migration, data you have to keep, accounts, or a promise you would have to walk back is hard to undo. Unknown still scores 0.
+
+Ask the open questions together. They can skip any. Do not ask one per turn. Do not ask for an exact date or an exact cost.
 
 ## Questions
 
 - Should this exist? Name the workaround people use today.
-- Is the user real, or is it just you? Name someone who is not the builder.
-- Is it a real, frequent, painful problem? Give a time and a cost.
-- Does it fit the product and strategy? A good idea that pulls the product off its job is a no.
-- What is the smallest test? One path, one audience, one sitting. A sitting on something that already exists counts. Test small is smaller than an MVP. It is the smallest test that answers the open question.
-- What is the minimum viable outcome? A result you could observe that proves the idea is worth continuing. Unknown scores 0. It is not a product.
+- Is the user real, or is it just you? They can be the first tester. Score that 1. Do not ask for someone else.
+- Is it a real, frequent, painful problem? A rough frequency and a rough cost are enough.
+- Does it fit the product and strategy? A good idea that pulls the product off its job is a no, unless they override it.
+- What is the smallest test? A thin version of the thing they want to make. A clickable prototype or one happy path. Offer a study that is not that product, and use it only if they pick it.
+- What is the minimum viable outcome? A result you could observe that proves the idea is worth continuing. Draft one if they skip.
 - What would make us stop? A result you could observe. A stop rule that can never be hit is not a rule.
 
 ## Outcome
 
-- **No.** Any of the first four questions is a 0, and a smaller test would not change that answer. Do not scaffold. Say which question failed.
-- **Test small.** The problem might be real, but a question is still open. Build only the test named in the checklist. No accounts, settings, or a second flow. If that test is a sitting, the sitting is the whole build. Test small is smaller than an MVP.
-- **Go.** Every question is a 2, or a 1 is written down and accepted by name. You still build the smallest test first. Go is not permission to skip the test.
+- **No.** Any of the first four questions is a 0, and a thinner version of the same product would not change that answer. Do not scaffold. They can override this in one line. Record the accepted risk and move on. Do not re-argue.
+- **Test small.** Something is still open. Build a thin version of their product. Do not swap in a chat study unless they pick it.
+- **Go.** Every question is a 2, or a 1 is accepted. The first build is still the thin version of their product.
 
-Name the decider, the one person who owns the call. When a 1 is accepted, this is the name that accepts it. Naming the decider does not answer "Is the user real, or is it just you?" That question still needs a person who is not the builder.
+"I'm the decider, accept and move on" accepts the open scores. Write `## Accepted risk` and continue. "skip to <step>" jumps ahead and notes the skip in `LOOP.md`.
 
-An explicit request wins. If the person asked you to run this gate, the gate comes before the build. If they asked for the full gate, run the full gate.
+An explicit request wins. If the person asked you to run this gate, the gate comes before the build, unless they skipped it.
 
-Then: /build-rules for how to build the slice, /design-review before you call the slice done, and /ship-it only when it is time to ship.
+Then `/directions` shows 6 to 8 options before any choice. `/build-rules` comes after they pick. `/design-review` before you call the slice done, and `/ship-it` only when they ask.

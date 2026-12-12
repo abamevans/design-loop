@@ -1,6 +1,6 @@
 # Scorecard column: AI Trip Concierge Chat Widget
 
-The other pitch on the same CampTourz scorecard as [example-camptourz.md](example-camptourz.md). The figure is `assets/decision-gate-example.png` in the Design Loop repo. These lines are that column, not a second research sitting.
+The other pitch on the same CampTourz scorecard as [example-camptourz.md](example-camptourz.md). The figure is `assets/decision-gate-example.png` in the Design Loop repo. These lines are that column, not a second research pass.
 
 **Product.** CampTourz, the same map as the 360 pass.
 

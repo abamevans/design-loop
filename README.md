@@ -24,6 +24,8 @@ Cursor rules and `AGENTS.md` are in `cursor/` if your setup does not read skills
 
 `/design-loop` walks you through every step. It asks before each one and waits for a yes. You can still run any single step directly: `/gate`, `/directions`, `/build-rules`, `/design-review`, or `/ship-it`.
 
+You can also move faster. "I'm the decider, accept and move on" accepts an open call, writes it down as a risk, and continues. "skip to <step>" jumps ahead and notes what you skipped in `LOOP.md`. Replies stay short. A decision is said once, when it is written down.
+
 Use whatever design tools you love. This makes sure you're building the right thing, and that it's really done.
 
 I'm Adam, a product designer. I build with AI agents a lot now. The tools for making a screen look good are great and getting better. What I kept missing were the parts around them: deciding whether to build the thing at all, and knowing when it is actually done. So I wrote those down as five commands, and `/design-loop` walks them in order.
@@ -34,12 +36,12 @@ I'm Adam, a product designer. I build with AI agents a lot now. The tools for ma
 
 | Step | Command | What it does | What you end up with |
 |---|---|---|---|
-| Decide | `/gate` | Six questions and a verdict: go, test small, or no. Names the one person who owns the call. | `design-loop/DECISION.md` |
-| Build | `/directions`, `/build-rules` | Lay out 6 to 8 real directions. You choose one. Then brief the build with written rules, any rules of your own, and your design system. | `design-loop/DIRECTION.md`, `BUILD.md` |
+| Decide | `/gate` | A go, test small, or no. The open questions go out in one batch. You can skip any, and you can accept an open call in one line. | `design-loop/DECISION.md` |
+| Build | `/directions`, `/build-rules` | Lay out 6 to 8 real directions, including your own idea labeled as yours. You pick or combine. Then brief the build with written rules, any rules of your own, and your design system. | `design-loop/DIRECTION.md`, `BUILD.md` |
 | Review | `/design-review` | Checks the result against your tokens, accessibility, and copy rules. Runs the same on a pull request. | `design-loop/REVIEW.md` |
 | Ship | `/ship-it` | Blockers versus fast-follows, a prototype or a release, and a signature line only a person can fill. A prototype does not promise production readiness. | `design-loop/ship/` |
 
-Everything runs through one file, `LOOP.md`, at the root of your project. Each command reads what the one before it wrote and writes only its own section. `/design-loop` finds the next step and asks before it runs. `/directions` lists 6 to 8 ways to do the job and does not recommend one. You choose. Between build rules and design review, you build (or the agent builds from the brief) and the walk waits until you say the build is ready for review. If the gate says no, the walk stops. `/ship-it` never fills in the signature. The walk prepares the launch packet only when you explicitly ask. An agent is not supposed to run that command on its own. A missing stage is a prototype.
+Everything runs through one file, `LOOP.md`, at the root of your project. Each command reads what the one before it wrote and writes only its own section. `/design-loop` finds the next step and asks before it runs. `/directions` always lists 6 to 8 ways to do the job, even if you already described one flow. Your idea is one of the options, labeled. It does not recommend one. You pick or combine. Between build rules and design review, you build (or the agent builds from the brief) and the walk waits until you say the build is ready for review. If the gate says no, the walk stops, unless you override that call in one line. The loop records the risk and moves on. `/ship-it` never fills in the signature. The walk prepares the launch packet only when you explicitly ask. An agent is not supposed to run that command on its own. A missing stage is a prototype.
 
 `/design-review` and `/ship-it` use those names because `/review` and `/ship` are Claude Code commands. I checked that list on 10 Dec 2026.
 
@@ -51,7 +53,7 @@ You can still run a single command. The fastest decision:
 /gate "a chat widget that recommends campsites"
 ```
 
-Two minutes, seven questions, one verdict. If the answer is no, you just saved a week. Test small is smaller than an MVP. It is the smallest test that answers the open question. The minimum viable outcome is the result you could observe that makes the idea worth continuing. It is not a product.
+A short gate, one batch of questions, one verdict. You can answer in a few words or skip any. If the answer is no, you just saved a week. You can also accept an open call and move on. Test small means a thinner first version of the thing you want to make, such as a clickable prototype or one happy path. A study that is not that product is a choice you make. The loop does not swap it in for you.
 
 Install one piece: `npx skills add adamevansdesign/design-loop --skill gate`
 
@@ -74,7 +76,7 @@ I'm not trying to replace any of these. They are good at what they do. Design Lo
 
 [CampTourz](https://camptourz.com) is a free map where campers look at real campsites in 360 before they book. Booking happens on Recreation.gov. I ran the loop on it. The files are in [examples/camptourz](examples/camptourz).
 
-- **Decide.** Two pitches went through the same seven questions. A chat widget scored 0 on every question, so the verdict was no. The 360 campsite preview scored 1, 0, 1, 1, 2, 2, 2 and the verdict was test small. The smallest test is one sitting. The minimum viable outcome is that the camper opens the 360 before choosing and can say an unfilmed listing is not a preview. Test small is smaller than an MVP. The stop rule is written down.
+- **Decide.** Two pitches went through the same seven questions. The chat widget was a no. The 360 campsite preview was test small, with a few questions still open. The map was already live, so that test was one camper using it. The result that would keep the idea going, and the result that would stop it, are in the file.
 - **Review and ship.** A later color and border pass on the site was checked against the tokens. The machine check passed on color blockers (0 color blockers, 595 warnings). Two text pairs on emerald were still under WCAG 2.2 AA, at 2.80:1 and 3.21:1. Those two blockers held the sign-off, and the signature line is still blank. That is the point: a green check is not the same as done.
 
 ![Two pitches on the same seven questions. The chat widget is a no. The 360 preview is test small.](assets/decision-gate-example.png)
